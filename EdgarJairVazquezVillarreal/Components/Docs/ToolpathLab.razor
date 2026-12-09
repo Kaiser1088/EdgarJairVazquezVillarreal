@@ -1,0 +1,79 @@
+<div class="engineering-lab">
+    <div class="lab-header">
+        <div>
+            <div class="lab-kicker">@T("SIMULACIÓN / CAD-CAM", "SIMULATION / CAD-CAM")</div>
+            <h3>@T("Vista previa de trayectoria", "Toolpath preview")</h3>
+            <p>@T("Explora un ejemplo geométrico y observa la relación entre comandos y posición de la herramienta.", "Explore a geometric example and see how commands relate to tool position.")</p>
+        </div>
+        <span class="lab-status">XY · mm</span>
+    </div>
+    <div class="lab-layout">
+        <div class="lab-schematic">
+            <svg viewBox="0 0 320 210" role="img" aria-label="@T("Trayectoria XY de ejemplo", "Example XY toolpath")">
+                @for (int x = 0; x <= 240; x += 20)
+                {
+                    <line x1="@(40 + x)" x2="@(40 + x)" y1="20" y2="180" class="lab-grid-line" />
+                }
+                @for (int y = 20; y <= 180; y += 20)
+                {
+                    <line x1="40" x2="280" y1="@y" y2="@y" class="lab-grid-line" />
+                }
+                <path d="M40 20V180H280" class="lab-axis" />
+                <text x="288" y="184" class="lab-svg-text">X</text>
+                <text x="32" y="15" class="lab-svg-text">Y</text>
+                <text x="28" y="195" class="lab-svg-text">0</text>
+                @for (int i = 1; i < Moves.Length; i++)
+                {
+                    var prev = Moves[i - 1];
+                    var next = Moves[i];
+                    <line x1="@Px(prev.X)" y1="@Py(prev.Y)" x2="@Px(next.X)" y2="@Py(next.Y)"
+                          class="lab-path @(i <= Step ? "is-drawn" : "") @(next.Rapid ? "is-rapid" : "")" />
+                }
+                <circle cx="@Px(Moves[Step].X)" cy="@Py(Moves[Step].Y)" r="5" class="lab-tool" />
+            </svg>
+            <label class="lab-range-label" for="toolpath-progress">@T("Progreso de la trayectoria", "Toolpath progress") <span>@Step / @(Moves.Length - 1)</span></label>
+            <input id="toolpath-progress" class="lab-range" type="range" min="0" max="@(Moves.Length - 1)" step="1" @bind="Step" @bind:event="oninput" />
+            <div class="lab-position">X @Moves[Step].X mm <span>Y @Moves[Step].Y mm</span></div>
+        </div>
+        <div class="lab-controls">
+            <div class="lab-io-label">G-code · @T("Ejemplo", "Example")</div>
+            <div class="lab-code" tabindex="0" aria-label="@T("Listado de comandos", "Command listing")">
+                @for (int i = 0; i < Moves.Length; i++)
+                {
+                    <div class="lab-code-line @(i == Step ? "is-current" : "")"><span>@(i + 1)</span><code>@Moves[i].Code</code></div>
+                }
+            </div>
+            <div class="lab-actions">
+                <button type="button" class="lab-secondary" @onclick="Previous" disabled="@(Step == 0)"><i class="bi bi-chevron-left" aria-hidden="true"></i> @T("Anterior", "Previous")</button>
+                <button type="button" class="lab-primary" @onclick="Next" disabled="@(Step == Moves.Length - 1)">@T("Siguiente", "Next") <i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                <button type="button" class="lab-secondary" @onclick="Reset">@T("Reiniciar", "Reset")</button>
+            </div>
+        </div>
+    </div>
+    <div class="lab-feedback" role="status">@(Step == 0 ? T("Origen del ejemplo.", "Sample origin.") : Moves[Step].Rapid ? T("Desplazamiento rápido, sin mecanizado.", "Rapid positioning, without cutting.") : T("Interpolación lineal en el plano XY.", "Linear interpolation in the XY plane."))</div>
+    <p class="lab-note">@T("Ejemplo sintético de movimientos XY predefinidos. No interpreta archivos, no valida un programa CNC completo ni genera instrucciones para ejecutar en una máquina real.", "Synthetic example of predefined XY moves. It does not parse files, validate a complete CNC program or generate instructions for a real machine.")</p>
+</div>
+
+@code {
+    [Parameter] public bool IsSpanish { get; set; }
+    private int Step;
+    private string T(string es, string en) => IsSpanish ? es : en;
+    private record Move(int X, int Y, string Code, bool Rapid = false);
+    private static readonly Move[] Moves =
+    {
+        new(0, 0, "G21 G90"),
+        new(10, 10, "G0 X10 Y10", true),
+        new(90, 10, "G1 X90 Y10"),
+        new(90, 65, "G1 X90 Y65"),
+        new(10, 65, "G1 X10 Y65"),
+        new(10, 10, "G1 X10 Y10"),
+        new(30, 25, "G0 X30 Y25", true),
+        new(50, 50, "G1 X50 Y50"),
+        new(70, 25, "G1 X70 Y25")
+    };
+    private static int Px(int x) => 40 + 2 * x;
+    private static int Py(int y) => 180 - 2 * y;
+    private void Previous() => Step = Math.Max(0, Step - 1);
+    private void Next() => Step = Math.Min(Moves.Length - 1, Step + 1);
+    private void Reset() => Step = 0;
+}

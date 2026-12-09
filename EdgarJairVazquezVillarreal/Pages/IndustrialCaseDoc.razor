@@ -18,6 +18,12 @@
                 <p class="mb-0 mt-2">@T(item.Flow)</p>
             </div>
         </DocSection>
+        @if (item.Slug == "robotic-cell")
+        {
+            <DocSection Id="demo-plc" Icon="bi-cpu" Title="@T("Laboratorio de secuencias PLC", "PLC sequence lab")">
+                <PlcSequenceLab IsSpanish="@LangApp.IsSpanish" />
+            </DocSection>
+        }
         <DocSection Id="resultados" Icon="bi-check2-square" Title="@T("Estado y resultados", "Status and results")">
             <DocCard><p class="mb-0">@T(item.Result)</p></DocCard>
             <p class="doc-note mt-4">@T("Descripción pública de alto nivel; no se incluyen datos de clientes, planos, código ni registros internos.", "Public high-level description; no client data, drawings, source code or internal records are included.")</p>
