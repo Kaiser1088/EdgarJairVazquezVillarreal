@@ -50,13 +50,13 @@
              sección "INICIO — CELDA DE DEMOSTRACIÓN"); aquí solo está el dibujo. -->
         <div class="col-xl-5 hero-demo">
             <div class="hero-visual scroll-reveal">
-                <div class="code-card demo-card float-soft @(demoPaused ? "is-paused" : "")" data-bs-theme="dark" aria-hidden="true">
+                <div class="code-card demo-card float-soft" data-bs-theme="dark" aria-hidden="true">
                     <div class="code-card-bar">
                         <span class="code-card-dot"></span>
                         <span class="code-card-dot"></span>
                         <span class="code-card-dot"></span>
                         <span class="code-card-file">@T(("celda-demo", "demo-cell"))</span>
-                        <span class="sim-run"><span class="sim-run-dot"></span>@(demoPaused ? "PAUSE" : "RUN")</span>
+                        <span class="sim-run"><span class="sim-run-dot"></span>RUN</span>
                     </div>
 
                     <!-- 1 · PLC: cada instrucción se enciende cuando es verdadera -->
@@ -211,13 +211,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="demo-toolbar">
-                    <p class="demo-caption mb-0">@T(("Demostración conceptual · PLC, robot y software", "Conceptual demonstration · PLC, robot and software"))</p>
-                    <button type="button" class="demo-control" @onclick="ToggleDemo">
-                        <i class="bi @(demoPaused ? "bi-play-fill" : "bi-pause-fill")" aria-hidden="true"></i>
-                        @(demoPaused ? T(("Reanudar", "Resume")) : T(("Pausar", "Pause")))
-                    </button>
-                </div>
+                <p class="demo-caption mb-0">@T(("Demostración conceptual · PLC, robot y software", "Conceptual demonstration · PLC, robot and software"))</p>
             </div>
         </div>
     </div>
@@ -289,8 +283,6 @@
 </section>
 
 @code {
-    private bool demoPaused;
-    private void ToggleDemo() => demoPaused = !demoPaused;
 
     private record ExploreLink(string TitleKey, string Icon, string Href, (string Es, string En) Detail);
 

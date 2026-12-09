@@ -1796,32 +1796,12 @@ hr {
 .text-gradient { background-size: 100% auto; animation: none; }
 .hero-tagline { line-height: 1.75; }
 .hero-demo { min-width: 0; }
-.demo-toolbar {
+.demo-caption {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: .5rem .8rem;
-    margin-top: 1rem;
-}
-.demo-caption { font-size: .78rem; color: var(--text-secondary); }
-.demo-control {
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--card-bg);
-    color: var(--text-primary);
-    font-size: .8rem;
-    padding: .35rem .7rem;
-    min-height: 2.5rem;
-}
-.demo-control:hover { color: var(--accent-color); border-color: var(--accent-color); }
-.demo-card.is-paused, .demo-card.is-paused *,
-.demo-card.is-paused *::before, .demo-card.is-paused *::after {
-    animation-play-state: paused !important;
+    margin-top: .85rem;
+    text-align: center;
+    font-size: .78rem;
+    color: var(--text-secondary);
 }
 .badge-glass { color: var(--text-secondary); }
 .badge-glass:hover { transform: none; box-shadow: none; }
@@ -1838,7 +1818,6 @@ hr {
     .section-link { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .demo-control { display: none; }
     .card:hover, .glass-card:hover, .btn-primary:hover, .badge-glass:hover {
         transform: none;
     }
