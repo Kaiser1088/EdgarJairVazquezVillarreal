@@ -1,6 +1,7 @@
 @inject EdgarJairVazquezVillarreal.Services.LanguageService LangApp
 @inject EdgarJairVazquezVillarreal.Services.ThemeService ThemeApp
 @inject IJSRuntime JS
+@inject NavigationManager Nav
 @implements IDisposable
 
 <!-- El sidebar tiene data-bs-theme="dark", así que navbar siempre es oscura -->
@@ -13,13 +14,13 @@
     </div>
 </div>
 
-<div id="main-navigation" class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+<div id="main-navigation" class="@NavMenuCssClass nav-scrollable">
     <nav class="nav flex-column">
 
         <!-- Controles de idioma y tema — stopPropagation evita cerrar el menú -->
         <div class="nav-item px-3 mb-2 d-flex justify-content-center align-items-center gap-2"
              @onclick:stopPropagation="true">
-            <div class="btn-group" role="group" aria-label="Idioma">
+            <div class="btn-group" role="group" aria-label="@(LangApp.IsSpanish ? "Idioma" : "Language")">
                 <button type="button"
                         class="btn btn-sm @(LangApp.IsSpanish ? "btn-light" : "btn-outline-light")"
                         aria-pressed="@(LangApp.IsSpanish ? "true" : "false")" @onclick="() => SetLangAsync(true)">ES</button>
@@ -28,7 +29,7 @@
                         aria-pressed="@(!LangApp.IsSpanish ? "true" : "false")" @onclick="() => SetLangAsync(false)">EN</button>
             </div>
 
-            <button class="btn btn-sm btn-outline-light" title="Cambiar tema" @onclick="ToggleThemeAsync">
+            <button type="button" class="btn btn-sm btn-outline-light" title="@(LangApp.IsSpanish ? "Cambiar tema" : "Change theme")" aria-label="@(LangApp.IsSpanish ? "Cambiar tema" : "Change theme")" @onclick="ToggleThemeAsync">
                 @if (ThemeApp.IsDarkMode) {
                     <i class="bi bi-moon-stars-fill" style="margin-right:0"></i>
                 } else {
@@ -38,27 +39,27 @@
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+            <NavLink @onclick="CloseNavMenu" class="nav-link" href="" Match="NavLinkMatch.All">
                 <span class="bi bi-house-door-fill" aria-hidden="true"></span> @LangApp.Get("NavHome")
             </NavLink>
         </div>
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="about">
+            <NavLink @onclick="CloseNavMenu" class="nav-link" href="about">
                 <span class="bi bi-person-fill" aria-hidden="true"></span> @LangApp.Get("NavAboutMe")
             </NavLink>
         </div>
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="projects">
+            <NavLink @onclick="CloseNavMenu" class="@ProjectsClass" href="projects">
                 <span class="bi bi-briefcase-fill" aria-hidden="true"></span> @LangApp.Get("NavProjects")
             </NavLink>
         </div>
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="experience">
+            <NavLink @onclick="CloseNavMenu" class="nav-link" href="experience">
                 <span class="bi bi-calendar-event-fill" aria-hidden="true"></span> @LangApp.Get("NavExperience")
             </NavLink>
         </div>
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="contact">
+            <NavLink @onclick="CloseNavMenu" class="nav-link" href="contact">
                 <span class="bi bi-envelope-fill" aria-hidden="true"></span> @LangApp.Get("NavContact")
             </NavLink>
         </div>
@@ -74,6 +75,7 @@
     {
         LangApp.OnLanguageChanged += StateHasChanged;
         ThemeApp.OnThemeChanged += StateHasChanged;
+        Nav.LocationChanged += HandleLocationChanged;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -91,12 +93,24 @@
     {
         LangApp.OnLanguageChanged -= StateHasChanged;
         ThemeApp.OnThemeChanged -= StateHasChanged;
+        Nav.LocationChanged -= HandleLocationChanged;
     }
 
     private void ToggleNavMenu()
     {
         collapseNavMenu = !collapseNavMenu;
     }
+
+    private void CloseNavMenu() => collapseNavMenu = true;
+
+    private void HandleLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        CloseNavMenu();
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private string ProjectsClass => Nav.ToBaseRelativePath(Nav.Uri).StartsWith("docs/", StringComparison.OrdinalIgnoreCase)
+        ? "nav-link active" : "nav-link";
 
     private async Task SetLangAsync(bool isSpanish)
     {

@@ -1,100 +1,44 @@
 .page {
-    position: relative;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 main {
     flex: 1;
+    min-width: 0;
 }
 
-/* ── Sidebar ────────────────────────────────────────────
-   Siempre oscuro (#1F2937) independientemente del tema.
-   El div tiene data-bs-theme="dark" en el HTML.
-   ─────────────────────────────────────────────────────── */
 .sidebar {
-    background-color: #1F2937;
-    border-right: 1px solid #374151;
-}
-
-/* ── Barra superior del contenido ──────────────────────
-   En claro: blanca semitransparente.
-   En oscuro: oscura semitransparente.
-   ─────────────────────────────────────────────────────── */
-.top-row {
-    background-color: rgba(var(--secondary-bg-raw, 31,41,55), 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: var(--sidebar-bg);
     border-bottom: 1px solid var(--border-color);
-    justify-content: flex-end;
-    height: 3.5rem;
-    display: flex;
-    align-items: center;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-[data-bs-theme="dark"]  .top-row { background-color: rgba(17, 24, 39, 0.88); }
-[data-bs-theme="light"] .top-row { background-color: rgba(255,255,255, 0.88); }
-
-    .top-row ::deep a,
-    .top-row ::deep .btn-link {
-        white-space: nowrap;
-        margin-left: 1.5rem;
-        text-decoration: none;
-        color: var(--text-secondary);
-        font-family: 'Inter', sans-serif;
-    }
-
-    .top-row ::deep a:hover,
-    .top-row ::deep .btn-link:hover {
-        text-decoration: none;
-        color: var(--accent-color);
-    }
-
-    .top-row ::deep a:first-child {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-@media (max-width: 640.98px) {
-    .top-row {
-        justify-content: space-between;
-        background-color: #1F2937;
-    }
-    .top-row ::deep a,
-    .top-row ::deep .btn-link {
-        margin-left: 0;
-    }
+article.content {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 3.5vw, 3.5rem) clamp(1rem, 3vw, 3rem) 2.5rem !important;
 }
 
-@media (min-width: 641px) {
-    .page {
-        flex-direction: row;
-    }
-
+@media (min-width: 992px) {
+    .page { flex-direction: row; }
     .sidebar {
-        width: 260px;
+        flex: 0 0 236px;
         height: 100vh;
+        height: 100dvh;
         position: sticky;
         top: 0;
         overflow-y: auto;
+        border-bottom: 0;
+        border-right: 1px solid var(--border-color);
     }
+}
 
-    .top-row {
+@media (max-width: 991.98px) {
+    .sidebar {
         position: sticky;
         top: 0;
-        z-index: 1;
-    }
-
-    .top-row.auth ::deep a:first-child {
-        flex: 1;
-        text-align: right;
-        width: 0;
-    }
-
-    .top-row,
-    article {
-        padding-left: 2rem !important;
-        padding-right: 1.5rem !important;
+        z-index: 20;
     }
 }
