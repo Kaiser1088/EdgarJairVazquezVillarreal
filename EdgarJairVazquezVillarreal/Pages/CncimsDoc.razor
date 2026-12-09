@@ -3,7 +3,8 @@
 
 <PageTitle>CNCIMS - @T("Documentación", "Documentation")</PageTitle>
 
-<DocPage Title="CNCIMS"
+<DocPage Title="@LangApp.Get("ProjCncName")"
+         Status="@T("Recuperación funcional", "Functional restoration")"
          Subtitle="@LangApp.Get("ProjCncSubtitle")"
          Icon="bi-vector-pen"
          Tags="@Tags">
@@ -133,8 +134,7 @@
           "Turns images into toolpaths: binarization, contour detection and Douglas-Peucker simplification.")),
         ("bi-bezier2",
          ("Backplot y corte de contorno", "Backplot & contour cutting"),
-         ("Muestra la trayectoria antes de grabar y corta el contorno en varias pasadas, dejando puentes.",
-          "Shows the toolpath before engraving and cuts the contour in multiple passes, leaving tabs.")),
+         ("Muestra la trayectoria antes de grabar; incluye generación de contornos con varias pasadas y puentes, pendiente de validación física completa.", "Previews the toolpath before engraving; includes multi-pass contour generation with tabs, pending full physical validation.")),
         ("bi-layout-sidebar",
          ("Interfaz tipo CAD", "CAD-style interface"),
          ("Ribbon, árbol de objetos, lienzo y panel de propiedades, con un “radar” del área de trabajo.",
@@ -145,8 +145,7 @@
     {
         ("El trabajo se sube por XMODEM y corre desde la memoria del ESP32, así que una caída del USB no lo interrumpe.",
          "The job is uploaded over XMODEM and runs from the ESP32's memory, so a USB dropout does not interrupt it."),
-        ("Paro de emergencia mediante comandos de tiempo real.",
-         "Emergency stop through real-time commands."),
+        ("Detención mediante comandos de software en tiempo real; no sustituye un paro de emergencia físico certificado.", "Software stop through real-time commands; not a substitute for a certified physical emergency stop."),
         ("Validación de límites antes de ejecutar.",
          "Limit validation before running."),
         ("Trazabilidad de cada trabajo en CSV.",
@@ -157,8 +156,7 @@
     {
         ("Más de 900 pruebas automatizadas con xUnit.",
          "More than 900 automated tests with xUnit."),
-        ("Protocolo de validación de 47 pruebas.",
-         "Validation protocol with 47 tests."),
+        ("Protocolo de validación de 47 pruebas definidas; no equivale a 47 pruebas ejecutadas.", "Validation protocol with 47 defined tests; this does not mean all 47 were executed."),
         ("Expediente técnico del equipo.",
          "Technical file for the equipment."),
     };

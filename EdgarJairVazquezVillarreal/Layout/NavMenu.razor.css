@@ -1,7 +1,7 @@
 /* ── El sidebar siempre tiene data-bs-theme="dark" ─────
    Las variables que se usen aquí (var(--accent-color), etc.)
    resolverán siempre con los valores del tema oscuro:
-   acento verde #10B981, bordes #374151, etc.
+   acento verde var(--accent-color), bordes var(--border-color), etc.
    ─────────────────────────────────────────────────────── */
 
 /* Hamburger (mobile) */
@@ -13,21 +13,21 @@
 /* Header bar dentro del sidebar */
 .top-row {
     min-height: 3.5rem;
-    background-color: rgba(17, 24, 39, 0.95);  /* #111827 c/opacidad */
-    border-bottom: 1px solid #374151;
+    background-color: var(--primary-bg);  /* #111827 c/opacidad */
+    border-bottom: 1px solid var(--border-color);
 }
 
 /* Nombre / logo */
 .navbar-brand {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #F9FAFB;
+    color: var(--text-primary);
     font-family: 'Inter', sans-serif;
     letter-spacing: 0.4px;
     transition: color 0.2s ease;
 }
 .navbar-brand:hover {
-    color: #10B981;     /* verde esmeralda */
+    color: var(--accent-color);     /* verde esmeralda */
     text-decoration: none;
 }
 
@@ -55,7 +55,7 @@
 .nav-item:last-of-type  { padding-bottom: 1rem; }
 
 .nav-item ::deep a {
-    color: #9CA3AF;
+    color: var(--text-secondary);
     border-radius: 8px;
     height: 2.9rem;
     display: flex;
@@ -69,9 +69,9 @@
 
 /* Estado activo — acento verde */
 .nav-item ::deep a.active {
-    background-color: rgba(16, 185, 129, 0.12);
-    color: #10B981;
-    border-color: rgba(16, 185, 129, 0.28);
+    background-color: rgba(var(--accent-rgb), 0.12);
+    color: var(--accent-color);
+    border-color: rgba(var(--accent-rgb), 0.28);
     font-weight: 500;
 }
 .nav-item ::deep a.active .bi { opacity: 1; }
@@ -79,7 +79,7 @@
 /* Estado hover */
 .nav-item ::deep a:hover {
     background-color: rgba(255, 255, 255, 0.05);
-    color: #F9FAFB;
+    color: var(--text-primary);
     text-decoration: none;
 }
 .nav-item ::deep a:hover .bi {
@@ -87,11 +87,16 @@
 }
 
 /* ── Responsive ─────────────────────────────────────── */
-@media (min-width: 641px) {
+@media (min-width: 992px) {
     .navbar-toggler { display: none; }
     .collapse       { display: block; }
     .nav-scrollable {
-        height: calc(100vh - 3.5rem);
+        max-height: calc(100dvh - 3.5rem);
         overflow-y: auto;
     }
+}
+
+@media (max-width: 991.98px) {
+    .nav-scrollable { max-height: 60vh; overflow-y: auto; }
+    .navbar-brand { white-space: normal; font-size: .98rem; }
 }

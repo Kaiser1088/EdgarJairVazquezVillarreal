@@ -166,6 +166,8 @@
             if (active === link.hasAttribute('data-active')) return;
 
             link.toggleAttribute('data-active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
 
             // Mantiene visible el botón activo cuando el índice se desplaza en horizontal
             if (active && link.parentElement) {
