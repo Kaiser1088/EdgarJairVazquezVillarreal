@@ -5,7 +5,9 @@
 <PageTitle>@LangApp.Get("ProjectsTitle")</PageTitle>
 
 <div class="container mt-4">
-    <h2 class="mb-4">@LangApp.Get("ProjectsTitle")</h2>
+    <h1 class="page-title mb-3">@LangApp.Get("ProjectsTitle")</h1>
+    <p class="page-subtitle mb-4">@T(("Casos de ingeniería, desarrollos personales y proyectos académicos.", "Engineering case studies, personal developments and academic projects."))</p>
+    <h2 class="section-heading mb-3">@T(("Proyectos industriales destacados", "Featured industrial projects"))</h2>
 
     <!-- ── Destacados (tienen página de documentación) ─────────────────── -->
     <div class="row">
@@ -17,7 +19,7 @@
                         <div class="col-md-4 d-flex align-items-center justify-content-center p-4 border-end">
                             <div class="text-center">
                                 <i class="bi @project.Icon @project.IconClass" style="font-size: 4rem;"></i>
-                                <h4 class="mt-3 text-neon fw-bold">@project.Name</h4>
+                                <h4 class="mt-3 text-neon fw-bold">@LangApp.Get(project.NameKey)</h4>
                             </div>
                         </div>
                         <div class="col-md-8">
@@ -45,7 +47,7 @@
 
     <!-- ── Más proyectos ───────────────────────────────────────────────── -->
     <div class="section-head scroll-reveal mt-4">
-        <h3 class="section-heading"><i class="bi bi-grid-fill"></i>@LangApp.Get("ProjMoreTitle")</h3>
+        <h2 class="section-heading"><i class="bi bi-grid-fill"></i>@T(("Más proyectos industriales", "More industrial projects"))</h2>
     </div>
     <div class="row">
         @foreach (var project in More)
@@ -54,9 +56,19 @@
         }
     </div>
 
+    <div class="section-head scroll-reveal mt-4">
+        <h2 class="section-heading"><i class="bi bi-code-square"></i>@T(("Proyectos personales", "Personal projects"))</h2>
+    </div>
+    <div class="row">
+        @foreach (var project in Personal)
+        {
+            @ProjectCard(project)
+        }
+    </div>
+
     <!-- ── Proyectos académicos ────────────────────────────────────────── -->
     <div class="section-head scroll-reveal mt-4">
-        <h3 class="section-heading"><i class="bi bi-mortarboard-fill"></i>@LangApp.Get("ProjAcademicTitle")</h3>
+        <h2 class="section-heading"><i class="bi bi-mortarboard-fill"></i>@LangApp.Get("ProjAcademicTitle")</h2>
     </div>
     <div class="row">
         @foreach (var project in Academic)
@@ -67,7 +79,7 @@
 
     <!-- ── Otros proyectos ─────────────────────────────────────────────── -->
     <div class="section-head scroll-reveal mt-4">
-        <h3 class="section-heading"><i class="bi bi-three-dots"></i>@LangApp.Get("ProjOthersTitle")</h3>
+        <h2 class="section-heading"><i class="bi bi-three-dots"></i>@LangApp.Get("ProjOthersTitle")</h2>
     </div>
     <div class="row mb-4">
         @foreach (var item in Others)
@@ -86,8 +98,6 @@
 </div>
 
 @code {
-    private record FeaturedProject(string Name, string Icon, string IconClass, string SubtitleKey, string DescKey, string Href, string[] Tags);
-
     private record Project(
         (string Es, string En) Title,
         (string Es, string En) Desc,
@@ -102,20 +112,17 @@
 
     private record MiniProject(string Icon, (string Es, string En) Title, (string Es, string En) Desc);
 
-    private static readonly FeaturedProject[] Featured =
-    {
-        new("CNCIMS", "bi-vector-pen", "text-success", "ProjCncSubtitle", "ProjCncDesc", "docs/cncims",
-            new[] { "C# / .NET 10", "WPF", "ESP32-S3", "FluidNC", "G-code", "DXF" }),
-        new("VAVILL", "bi-buildings", "text-primary", "ProjVavillSubtitle", "ProjVavillDesc", "docs/vavill",
-            new[] { ".NET 8", "Blazor WebAssembly", "RCL Modular", "SQL Server", "EF Core 8" }),
-        new("EsmeraldaPoint", "bi-shop", "text-success", "ProjEsmeraldaSubtitle", "ProjEsmeraldaDesc", "docs/esmeraldapoint",
-            new[] { "ASP.NET Core 10", "Blazor", "WPF", "PostgreSQL", "EF Core 10" }),
-    };
+    private static IReadOnlyList<EdgarJairVazquezVillarreal.Services.PortfolioCatalog.FeaturedProject> Featured => EdgarJairVazquezVillarreal.Services.PortfolioCatalog.Featured;
 
     // Para agregar un proyecto basta un bloque más. Con DocHref aparece el botón de documentación
     // y con DemoUrl el de demo. Los proyectos de trabajo van con nombre y datos genéricos.
     private static readonly Project[] More =
     {
+        new(("Validación de terminales", "Terminal validation"),
+            ("Poka-yoke para validar el componente antes del prensado.", "Error-proofing to verify the component before crimping."),
+            new[] { "ESP32", "C#", "Pogo pins" }, Icon: "bi-shield-check",
+            DocHref: "docs/industrial/terminal-validation", Status: ("Implementación reportada", "Reported implementation")),
+
         new(("Placa industrial de I/O con ESP32-S3", "Industrial I/O board with ESP32-S3"),
             ("Tarjeta de control de diseño propio basada en ESP32-S3, con entradas y salidas aisladas a 24 V para proyectos de automatización.",
              "Self-designed control board based on the ESP32-S3, with isolated 24 V inputs and outputs for automation projects."),
@@ -128,7 +135,8 @@
                  "2 UART ports for LiDAR sensors and 2 outputs for LED strips."),
             },
             Image: "ImagenesDocs/Tarjeta de control 1 diseño.png",
-            DocHref: "docs/placa-io"),
+            DocHref: "docs/placa-io",
+            Status: ("Implementación reportada", "Reported implementation")),
 
         new(("Sistema de apoyo visual en medición", "Visual aid system for measurement"),
             ("Guía visual para validar la longitud de corte de cable: la aplicación envía el nominal y las tolerancias, y una tira LED marca la zona válida sobre la mesa de corte.",
@@ -142,34 +150,10 @@
                  "Professional residency project; reached a working prototype."),
             },
             Icon: "bi-rulers",
+            DocHref: "docs/industrial/visual-measurement",
             Status: ("Prototipo", "Prototype")),
 
-        new(("Inventario para instalación de líneas", "Inventory for line installation"),
-            ("Aplicación web para controlar inventario y herramientas durante la instalación de líneas de producción.",
-             "Web application to control inventory and tools during the installation of production lines."),
-            new[] { "ASP.NET Core 10", "React 19", "TypeScript", "SQL Server" },
-            Bullets: new[]
-            {
-                ("Importación directa del BOM desde Excel (900+ renglones, 300+ SKUs), alias de números de parte y kits por línea.",
-                 "Direct BOM import from Excel (900+ rows, 300+ SKUs), part number aliases and per-line kits."),
-                ("Reporte de pendientes BOM vs. recibido, alertas de stock bajo y bitácora de auditoría.",
-                 "BOM vs. received shortage report, low-stock alerts and audit log."),
-            },
-            Icon: "bi-boxes"),
 
-        new(("Melomania", "Melomania"),
-            ("Juego web multijugador en tiempo real para adivinar canciones.",
-             "Real-time multiplayer web game for guessing songs."),
-            new[] { "Next.js", "React", "TypeScript", "Supabase Realtime" },
-            Bullets: new[]
-            {
-                ("Buzzer en tiempo real y fragmentos de audio que se alargan progresivamente.",
-                 "Real-time buzzer and audio clips that get progressively longer."),
-                ("Validación de respuestas por distancia de Levenshtein y ocho playlists temáticas.",
-                 "Answer validation by Levenshtein distance and eight themed playlists."),
-            },
-            Icon: "bi-music-note-beamed",
-            DemoUrl: "https://adivina-la-pista.vercel.app"),
 
         new(("App de Gestión Empresarial", "Business Management App"),
             ("Plataforma integral diseñada para la administración de activos, control de inventarios IT y automatización de flujos de trabajo empresariales.",
@@ -196,6 +180,29 @@
                  "Format standardization for logistics and shipping."),
             },
             Icon: "bi-printer"),
+    };
+
+    private static readonly Project[] Personal =
+    {
+        new(("Brun0", "Brun0"), ("Plataforma de gestión y orquestación de desarrollo multiagente con auditoría independiente.", "Multi-agent development management and orchestration platform with independent auditing."),
+            new[] { ".NET", "Blazor", "AI orchestration" }, Icon: "bi-diagram-3", DocHref: "docs/industrial/brun0", Status: ("Desarrollo inicial", "Early development")),
+        new(("ERP modular — VAVILL", "Modular ERP — VAVILL"), ("Proyecto personal de gestión empresarial, distinto de la visión futura del grupo VAVILL.", "Personal enterprise management project, separate from the future VAVILL group vision."),
+            new[] { ".NET", "Blazor", "SQL Server" }, Icon: "bi-buildings", DocHref: "docs/vavill", Status: ("En desarrollo", "In development")),
+        new(("EsmeraldaPoint", "EsmeraldaPoint"), ("Sistema de punto de venta y gestión multisucursal.", "Point-of-sale and multi-branch management system."),
+            new[] { "ASP.NET Core", "Blazor", "PostgreSQL" }, Icon: "bi-shop", DocHref: "docs/esmeraldapoint", Status: ("Proyecto personal", "Personal project")),
+        new(("Melomania", "Melomania"),
+            ("Juego web multijugador en tiempo real para adivinar canciones.",
+             "Real-time multiplayer web game for guessing songs."),
+            new[] { "Next.js", "React", "TypeScript", "Supabase Realtime" },
+            Bullets: new[]
+            {
+                ("Buzzer en tiempo real y fragmentos de audio que se alargan progresivamente.",
+                 "Real-time buzzer and audio clips that get progressively longer."),
+                ("Validación de respuestas por distancia de Levenshtein y ocho playlists temáticas.",
+                 "Answer validation by Levenshtein distance and eight themed playlists."),
+            },
+            Icon: "bi-music-note-beamed",
+            DemoUrl: "https://adivina-la-pista.vercel.app"),
     };
 
     private static readonly Project[] Academic =

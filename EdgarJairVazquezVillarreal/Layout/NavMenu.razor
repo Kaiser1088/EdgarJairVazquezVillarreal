@@ -6,14 +6,14 @@
 <!-- El sidebar tiene data-bs-theme="dark", así que navbar siempre es oscura -->
 <div class="top-row ps-3 navbar">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">Edgar Jair Vazquez V.</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+        <a class="navbar-brand" href="">Edgar Jair Vázquez V.</a>
+        <button type="button" title="Navigation menu" aria-label="@(LangApp.IsSpanish ? "Menú de navegación" : "Navigation menu")" aria-expanded="@(!collapseNavMenu ? "true" : "false")" aria-controls="main-navigation" class="navbar-toggler" @onclick="ToggleNavMenu">
             <span class="navbar-toggler-icon"></span>
         </button>
     </div>
 </div>
 
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+<div id="main-navigation" class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
     <nav class="nav flex-column">
 
         <!-- Controles de idioma y tema — stopPropagation evita cerrar el menú -->
@@ -22,10 +22,10 @@
             <div class="btn-group" role="group" aria-label="Idioma">
                 <button type="button"
                         class="btn btn-sm @(LangApp.IsSpanish ? "btn-light" : "btn-outline-light")"
-                        @onclick="() => SetLangAsync(true)">ES</button>
+                        aria-pressed="@(LangApp.IsSpanish ? "true" : "false")" @onclick="() => SetLangAsync(true)">ES</button>
                 <button type="button"
                         class="btn btn-sm @(!LangApp.IsSpanish ? "btn-light" : "btn-outline-light")"
-                        @onclick="() => SetLangAsync(false)">EN</button>
+                        aria-pressed="@(!LangApp.IsSpanish ? "true" : "false")" @onclick="() => SetLangAsync(false)">EN</button>
             </div>
 
             <button class="btn btn-sm btn-outline-light" title="Cambiar tema" @onclick="ToggleThemeAsync">
@@ -76,6 +76,17 @@
         ThemeApp.OnThemeChanged += StateHasChanged;
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            var saved = await JS.InvokeAsync<string?>("localStorage.getItem", "portfolio-language");
+            if (saved is "es" or "en") await SetLangAsync(saved == "es");
+        }
+        catch (JSException) { /* localStorage may be unavailable */ }
+    }
+
     public void Dispose()
     {
         LangApp.OnLanguageChanged -= StateHasChanged;
@@ -96,6 +107,8 @@
 
         // Mantiene <html lang> acorde al idioma visible (lectores de pantalla y traductor del navegador)
         await JS.InvokeVoidAsync("document.documentElement.setAttribute", "lang", isSpanish ? "es" : "en");
+        try { await JS.InvokeVoidAsync("localStorage.setItem", "portfolio-language", isSpanish ? "es" : "en"); }
+        catch (JSException) { /* localStorage may be unavailable */ }
     }
 
     private async Task ToggleThemeAsync()

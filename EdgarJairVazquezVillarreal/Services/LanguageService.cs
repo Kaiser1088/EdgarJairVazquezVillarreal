@@ -52,13 +52,11 @@ namespace EdgarJairVazquezVillarreal.Services
             // ══════════════════════════════════════════
             // Hero
             { "HeroGreeting", ("Hola, soy", "Hi, I'm") },
-            { "HeroRole1",    ("Ingeniero en Mecatrónica",             "Mechatronics Engineer")            },
-            { "HeroRole2",    ("Arranque de líneas de producción",     "Production line commissioning")    },
-            { "HeroRole3",    ("Desarrollador C# / .NET",              "C# / .NET Developer")              },
-            { "HeroRole4",    ("Automatización industrial y robótica", "Industrial automation & robotics") },
-            { "HeroTagline", (
-                "Trabajo en los dos lados de la automatización: en piso, instalando y arrancando líneas de producción, y en software, construyendo las herramientas que conectan ambos.",
-                "I work on both sides of automation: on the floor, installing and commissioning production lines, and in software, building the tools that connect the two.") },
+            { "HeroRole1", ("Ingeniería mecatrónica", "Mechatronics engineering") },
+            { "HeroRole2", ("Controles e integración industrial", "Controls & industrial integration") },
+            { "HeroRole3", ("Software industrial y sistemas embebidos", "Industrial software & embedded systems") },
+            { "HeroRole4", ("Ingeniería de proyectos", "Project engineering") },
+            { "HeroTagline", ("Diseño e integro soluciones que conectan automatización, electrónica y software industrial. Me interesa transformar problemas técnicos en soluciones útiles para la operación.", "I design and integrate solutions that connect automation, electronics and industrial software. My focus is turning technical challenges into practical engineering solutions.") },
             { "ViewProjects",   ("Ver proyectos", "View projects") },
 
             // Cifras
@@ -71,16 +69,10 @@ namespace EdgarJairVazquezVillarreal.Services
             { "AboutSubtitle", (
                 "Quién soy, qué estudié y con qué herramientas trabajo.",
                 "Who I am, what I studied and the tools I work with.") },
-            { "BioP1", (
-                "Soy ingeniero en mecatrónica con experiencia en instalación y arranque de líneas de producción automotriz, y desarrollador de software industrial en C# / .NET. Mi día a día mezcla el conexionado eléctrico de tableros, sensores y motores, las pruebas funcionales y el power-up de equipos con la coordinación de materiales y cambios de ingeniería.",
-                "I'm a mechatronics engineer with experience installing and commissioning automotive production lines, and an industrial software developer in C# / .NET. My day-to-day mixes electrical wiring of panels, sensors and motors, functional testing and equipment power-up with coordinating materials and engineering changes.") },
-            { "BioP2", (
-                "En paralelo diseño y programo mis propias soluciones: desde un ERP modular y un punto de venta en producción hasta el software CAM y el firmware de una estación CNC de grabado. Me gusta la presión de los proyectos: encontrar la solución y sacarlos adelante.",
-                "Alongside that, I design and build my own solutions: from a modular ERP and a point of sale running in production to the CAM software and firmware of a CNC engraving station. I enjoy the pressure of projects: finding the solution and getting them over the line.") },
+            { "BioP1", ("Soy egresado de Ingeniería en Mecatrónica, con especialidad en Automatización de Procesos de Manufactura y titulación en trámite. Mi experiencia abarca integración automotriz internacional, sistemas de control y planificación de materiales de proyectos industriales.", "I am a Mechatronics Engineering graduate specializing in Manufacturing Process Automation, with formal degree conferral pending. My experience spans international automotive integration, control systems and materials planning for industrial projects.") },
+            { "BioP2", ("Me interesa comprender el sistema completo, identificar patrones y automatizar tareas repetitivas. He desarrollado soluciones que combinan electrónica, programación, redes industriales y datos para facilitar la operación. También desarrollo proyectos personales de software.", "I am interested in understanding complete systems, identifying patterns and automating repetitive tasks. I have developed solutions combining electronics, programming, industrial networks and data to support operations. I also build personal software projects.") },
             { "BioGoalLabel", ("Hacia dónde voy", "Where I'm headed") },
-            { "BioGoal", (
-                "De electromecánico a controles y robótica, y de ahí a la integración de sistemas MES / IT.",
-                "From electromechanical work to controls and robotics, and from there to MES / IT systems integration.") },
+            { "BioGoal", ("Crecer en diseño de controles e ingeniería de proyectos, con el objetivo de coordinar equipos multidisciplinarios y dirigir proyectos de ingeniería.", "Grow in controls design and project engineering, with the goal of coordinating multidisciplinary teams and leading engineering projects.") },
 
             // Proyectos destacados
             { "HomeFeaturedTitle", ("Proyectos destacados",    "Featured projects") },
@@ -135,12 +127,8 @@ namespace EdgarJairVazquezVillarreal.Services
                  "Full-featured business system built from scratch for a tortilla manufacturer. Covers sales, inventory, HR, suppliers and finance, with a distributed architecture across two cities.") },
 
             // VAVILL
-            { "ProjVavillSubtitle", 
-                ("ERP Empresarial Completo — Manufactura e Industrial", 
-                 "Complete Business ERP — Manufacturing and Industrial") },
-            { "ProjVavillDesc", 
-                ("Sistema ERP completo desarrollado en .NET 8 con arquitectura modular. Integra gestión de recursos humanos, activos IT, cumplimiento normativo CTPAT, control de producción con métricas OEE y módulo de mantenimiento industrial con KPIs en tiempo real.", 
-                 "Complete ERP system developed in .NET 8 with modular architecture. Integrates human resources, IT assets, CTPAT regulatory compliance, production control with OEE metrics, and an industrial maintenance module with real-time KPIs.") },
+            { "ProjVavillSubtitle", ("ERP modular de manufactura — proyecto personal", "Modular manufacturing ERP — personal project") },
+            { "ProjVavillDesc", ("Proyecto personal de ERP en .NET con arquitectura modular para recursos humanos, activos IT, producción, mantenimiento y auditorías. Es un desarrollo independiente; VAVILL es también el nombre de mi visión empresarial futura.", "Personal ERP project in .NET with a modular architecture for HR, IT assets, production, maintenance and audits. It is an independent development; VAVILL is also the name of my future business vision.") },
             { "StatusInDevelopment",
                 ("En desarrollo activo", 
                  "In active development") },
@@ -149,9 +137,7 @@ namespace EdgarJairVazquezVillarreal.Services
             { "ProjCncSubtitle",
                 ("Estación CNC de grabado con software CAM propio",
                  "CNC engraving station with custom CAM software") },
-            { "ProjCncDesc",
-                ("Conversión de una cortadora láser CO2 recuperada en una estación CNC de grabado mecánico para placas de identificación de tableros. Puesta en marcha completa: hardware, firmware y una aplicación CAM de escritorio.",
-                 "Conversion of a salvaged CO2 laser cutter into a mechanical CNC engraving station for control panel nameplates. Full bring-up: hardware, firmware and a desktop CAM application.") },
+            { "ProjCncDesc", ("Recuperación de una máquina de grabado fuera de servicio mediante control embebido, conversión a tres ejes y desarrollo de software CAD/CAM propio.", "Restoration of an out-of-service engraving machine through embedded control, three-axis conversion and custom CAD/CAM development.") },
 
             // Secciones y botones de Proyectos (el detalle de cada tarjeta vive en Projects.razor)
             { "ProjMoreTitle",   ("Más proyectos",     "More projects")      },
@@ -167,37 +153,19 @@ namespace EdgarJairVazquezVillarreal.Services
                  "A journey through my technical evolution in industry and software development.") },
 
             { "Exp1Status",  ("Finalizado", "Completed") },
-            { "Exp1Title",
-                ("Residente de Desarrollo / IT – Área de Ingeniería",
-                 "Development / IT Engineer – Engineering Department") },
+            { "Exp1Title", ("Desarrollador Jr. / Residente de Ingeniería", "Junior Developer / Engineering Intern") },
             { "Exp1Company", ("Julian Electric de México", "Julian Electric de México") },
-            { "Exp1Intro",   ("Responsabilidades y logros:", "Responsibilities and achievements:") },
+            { "Exp1Intro", ("Enero–diciembre de 2025; residencia formal de junio a diciembre. Desarrollo de automatización, electrónica y software con apoyo directo a manufactura.", "January–December 2025; formal engineering residency from June to December. Automation, electronics and software development with direct manufacturing support.") },
 
-            { "Exp1B1",
-                ("Diseño e implementación de un sistema de apoyo visual basado en tiras LED para líneas de producción, orientado a reducción de errores operativos y mejora en la identificación de estaciones críticas.",
-                 "Design and implementation of an LED strip-based visual support system for production lines, aimed at reducing operational errors and improving identification of critical stations.") },
-            { "Exp1B2",
-                ("Desarrollo de tarjeta electrónica de control para proyectos internos (alimentación 24V, integración con relevadores, optoacopladores y microcontrolador ESP32).",
-                 "Development of an electronic control board for internal projects (24V power supply, integration with relays, optocouplers, and ESP32 microcontroller).") },
-            { "Exp1B3",
-                ("Programación y desarrollo de aplicaciones internas utilizando C# y .NET, con integración a base de datos SQL para gestión y trazabilidad de información.",
-                 "Programming and development of internal applications using C# and .NET, with SQL database integration for information management and traceability.") },
-            { "Exp1B4",
-                ("Desarrollo de una aplicación de gestión de equipos para control, registro y seguimiento de activos en planta.",
-                 "Development of an equipment management application for control, registration, and tracking of plant assets.") },
-            { "Exp1B5",
-                ("Implementación de mejoras bajo metodología Lean Six Sigma, enfocadas en reducción de scrap, optimización de procesos y disminución de tiempos muertos.",
-                 "Implementation of improvements under Lean Six Sigma methodology, focused on scrap reduction, process optimization, and downtime reduction.") },
-            { "Exp1B6",
-                ("Gestión y atención de tickets técnicos del departamento de IT, brindando soporte a líneas de producción y resolviendo incidencias eléctricas, electrónicas y de control.",
-                 "Management and resolution of IT department technical tickets, providing support to production lines and resolving electrical, electronic, and control incidents.") },
-            { "Exp1B7",
-                ("Diseño e implementación de conexiones neumáticas para integración de actuadores en estaciones automatizadas.",
-                 "Design and implementation of pneumatic connections for actuator integration in automated stations.") },
+            { "Exp1B1", ("Desarrollo y pruebas de un prototipo de asistencia visual para medición de cable mediante LED y LiDAR; no liberado a producción permanente.", "Development and testing of a cable measurement assistance prototype using LEDs and LiDAR; not released to sustained production.") },
+            { "Exp1B2", ("Diseño y prototipado de tarjetas electrónicas modulares basadas en ESP32, optoacopladores y relevadores para aplicaciones de control.", "Design and prototyping of modular ESP32-based electronic boards with optocouplers and relays for control applications.") },
+            { "Exp1B3", ("Desarrollo de aplicaciones C#/.NET con SQL Server para trazabilidad y gestión de información industrial.", "Development of C#/.NET applications with SQL Server for traceability and industrial information management.") },
+            { "Exp1B4", ("Desarrollo de herramientas de inventario y gestión de activos IT, asignaciones, mantenimiento y auditorías.", "Development of IT asset and inventory tools for assignments, maintenance and audits.") },
+            { "Exp1B5", ("Participación en APQP, PPAP, análisis de OEE y propuestas de mejora de procesos.", "Participation in APQP, PPAP, OEE analysis and process improvement proposals.") },
+            { "Exp1B6", ("Soporte directo en piso de producción y diagnóstico de incidencias eléctricas, electrónicas, neumáticas y de control.", "Direct production-floor support and troubleshooting of electrical, electronic, pneumatic and control issues.") },
+            { "Exp1B7", ("Desarrollo de sistemas poka-yoke de validación de terminales e integración electroneumática de estaciones.", "Development of terminal validation error-proofing systems and electro-pneumatic station integration.") },
 
-            { "Exp1B8",
-                ("Programación de PLC, robótica FANUC, SCADA y seguimiento de OEE; actividades de calidad bajo IATF 16949.",
-                 "PLC programming, FANUC robotics, SCADA and OEE tracking; quality activities under IATF 16949.") },
+            { "Exp1B8", ("Programación e integración de una celda robotizada con Siemens S7-1200, FANUC y PROFINET, validada en pruebas.", "Programming and integration of a robotic cell with Siemens S7-1200, FANUC and PROFINET, validated during trials.") },
             { "Exp1Location", ("Saltillo, Coahuila", "Saltillo, Coahuila, Mexico") },
 
             { "ExpWorkTitle", ("Experiencia laboral", "Work experience") },
@@ -205,30 +173,16 @@ namespace EdgarJairVazquezVillarreal.Services
 
             // Puesto actual. No se publica cliente final, proyecto ni planta: se describe en genérico.
             { "Exp0Status",   ("Actual", "Current") },
-            { "Exp0Title",    ("Técnico Electromecánico", "Electromechanical Technician") },
-            { "Exp0Company",  ("Magna · CIMS (Cosma International)", "Magna · CIMS (Cosma International)") },
+            { "Exp0Title", ("Electromecánico de ensamble", "Electromechanical Assembly Technician") },
+            { "Exp0Company", ("Magna · Cosma Innovative Manufacturing Solutions (CIMS)", "Magna · Cosma Innovative Manufacturing Solutions (CIMS)") },
             { "Exp0Period",   ("Jun 2026 – actual", "Jun 2026 – present") },
-            { "Exp0Location",
-                ("Saltillo, Coahuila · asignado a una planta en EE. UU.",
-                 "Saltillo, Mexico · assigned to a plant in the USA") },
-            { "Exp0B1",
-                ("Instalación y arranque de líneas de producción automotriz: conexionado eléctrico de tableros, sensores y motores; pruebas funcionales, I/O check y power-up.",
-                 "Installation and commissioning of automotive production lines: electrical wiring of panels, sensors and motors; functional testing, I/O check and power-up.") },
-            { "Exp0B2",
-                ("Coordinación de materiales y cambios de ingeniería para que las líneas avancen; control de inventario contra BOM (cable, manguera, conectores, guardas).",
-                 "Coordination of materials and engineering changes to keep the lines moving; inventory control against the BOM (cable, hose, connectors, guarding).") },
-            { "Exp0B3",
-                ("Cuadre del layout eléctrico contra diagramas de red, I/O y alimentación.",
-                 "Reconciling the electrical layout against network, I/O and power diagrams.") },
-            { "Exp0B4",
-                ("Desarrollo de una estación CNC de grabado: hardware, firmware y software CAM propio.",
-                 "Development of a CNC engraving station: hardware, firmware and custom CAM software.") },
-            { "Exp0B5",
-                ("Producción de placas de identificación (lamicoid) con láser de diodo.",
-                 "Production of nameplates (lamicoid) with a diode laser.") },
-            { "Exp0B6",
-                ("Operación de robots KUKA y FANUC.",
-                 "Operation of KUKA and FANUC robots.") },
+            { "Exp0Location", ("Ramos Arizpe, Coahuila · asignación internacional en EE. UU.", "Ramos Arizpe, Mexico · international assignment in the USA") },
+            { "Exp0B1", ("Integración eléctrica y neumática de líneas de ensamble automotriz; instalación de tableros, sensores, motores y redes industriales, verificaciones previas a energización y pruebas funcionales con especialistas.", "Electrical and pneumatic integration of automotive assembly lines; installation of panels, sensors, motors and industrial networks, pre-energization checks and functional testing with specialists.") },
+            { "Exp0B2", ("Seguimiento y distribución de materiales de un proyecto internacional: conciliación de BOM, reportes SAP, inventario físico y prioridades de instalación; coordinación con compras, almacén, logística y proyectos.", "Material tracking and allocation for an international project: reconciliation of BOMs, SAP reports, physical inventory and installation priorities; coordination with procurement, warehouse, logistics and project teams.") },
+            { "Exp0B3", ("Interpretación de layouts y diagramas EPLAN, detección de discrepancias y propuestas de cambios de ingeniería para revisión y aprobación.", "Interpretation of layouts and EPLAN diagrams, identification of discrepancies and proposed engineering changes for review and approval.") },
+            { "Exp0B4", ("Recuperación de una máquina de grabado CNC mediante control ESP32-S3, integración de movimiento y desarrollo de una aplicación CAD/CAM en C# y WPF.", "Restoration of a CNC engraving machine using ESP32-S3 control, motion integration and a custom C# and WPF CAD/CAM application.") },
+            { "Exp0B5", ("Desarrollo de herramientas propias de inventario, seguimiento de materiales y dashboards para reducir el trabajo manual de preparación de reportes.", "Development of personal inventory, material tracking and dashboard tools to reduce manual reporting work.") },
+            { "Exp0B6", ("Operación manual de robots FANUC y KUKA, I/O checkout y verificación de señales PLC–robot con especialistas.", "Manual operation of FANUC and KUKA robots, I/O checkout and PLC–robot signal verification with specialists.") },
 
             // Formación (datos del CV; se muestra en Sobre mí)
             { "Edu1Degree",    ("Ingeniería en Mecatrónica", "Mechatronics Engineering") },
@@ -237,9 +191,7 @@ namespace EdgarJairVazquezVillarreal.Services
                  "Specialization in Manufacturing Process Automation") },
             { "Edu1School",    ("Instituto Tecnológico de Saltillo", "Instituto Tecnológico de Saltillo") },
             { "Edu1Location",  ("Saltillo, Coahuila",  "Saltillo, Coahuila, Mexico") },
-            { "Edu1B1",
-                ("Coordinación de equipos de trabajo para proyectos académicos integrales.",
-                 "Coordinated work teams for comprehensive academic projects.") },
+            { "Edu1B1", ("Egreso en diciembre de 2025; titulación en trámite. Coordinación de equipos en proyectos académicos.", "Graduated in December 2025; formal degree conferral pending. Coordinated teams in academic projects.") },
 
             { "Edu2School",    ("Instituto Central Coahuila", "Instituto Central Coahuila") },
             { "Edu2Location",  ("Monclova, Coahuila",  "Monclova, Coahuila, Mexico") },
@@ -250,10 +202,8 @@ namespace EdgarJairVazquezVillarreal.Services
             // ══════════════════════════════════════════
             //  CONTACT — Contacto
             // ══════════════════════════════════════════
-            { "ContactHero",     ("¿Hablamos?",  "Let's Talk?")  },
-            { "ContactSubtitle",
-                ("Estoy disponible para nuevos proyectos, consultoría o simplemente para conectar.",
-                 "I'm available for new projects, consulting, or simply to connect.") },
+            { "ContactHero", ("Hablemos de ingeniería", "Let's talk engineering") },
+            { "ContactSubtitle", ("Abierto a oportunidades en controles, automatización, software industrial e ingeniería de proyectos.", "Open to opportunities in controls, automation, industrial software and project engineering.") },
 
             { "ContactEmailTitle", ("Correo Electrónico", "Email") },
             { "ContactEmailDesc",  ("Para consultas detalladas o propuestas.", "For detailed inquiries or proposals.") },
@@ -262,9 +212,14 @@ namespace EdgarJairVazquezVillarreal.Services
             { "ContactLinkedInDesc", ("Conectemos profesionalmente.", "Let's connect professionally.") },
             { "ContactLinkedInBtn",  ("Ver Perfil", "View Profile")  },
 
-            { "ContactGitHubDesc",
-                ("Explora el código de mis proyectos open source y contribuciones.",
-                 "Explore my open source projects and contributions.") },
+            { "ContactGitHubDesc", ("Consulta mis proyectos y contribuciones públicas.", "Explore my public projects and contributions.") },
+            { "ProjCncName", ("Retrofit CNC industrial", "Industrial CNC retrofit") },
+            { "CaseMaterialsName", ("Gestión de materiales", "Materials planning") },
+            { "CaseMaterialsSubtitle", ("Digitalización de la integración industrial", "Digital tools for industrial integration") },
+            { "CaseMaterialsDesc", ("Herramientas de seguimiento de materiales, inventario y avance de instalación para apoyar un proyecto automotriz internacional.", "Material tracking, inventory and installation progress tools supporting an international automotive integration project.") },
+            { "CaseRoboticName", ("Celda robotizada", "Robotic cell") },
+            { "CaseRoboticSubtitle", ("Automatización de estaciones de prensado", "Press station automation") },
+            { "CaseRoboticDesc", ("Integración Siemens y FANUC para una celda con cambios de moldes y trazabilidad por número de parte, validada en pruebas.", "Siemens and FANUC integration for a cell with mold changes and part-number traceability, validated in trials.") },
         };
     }
 }

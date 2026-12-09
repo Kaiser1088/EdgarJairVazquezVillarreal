@@ -1,0 +1,76 @@
+@page "/docs/industrial/{Slug}"
+@inherits DocPageBase
+
+@if (Current is { } item)
+{
+    <PageTitle>@T(item.Name) — Edgar Jair Vázquez Villarreal</PageTitle>
+    <DocPage @key="Slug" Title="@T(item.Name)" Subtitle="@T(item.Subtitle)" Icon="@item.Icon" Tags="@item.Tags" Status="@T(item.Status)">
+        <DocSection Id="problema" Icon="bi-bullseye" Title="@T("Contexto y problema", "Context and problem")">
+            <p class="doc-lead scroll-reveal">@T(item.Problem)</p>
+        </DocSection>
+        <DocSection Id="responsabilidad" Icon="bi-person-check" Title="@T("Mi participación", "My contribution")">
+            <DocCard><p class="mb-0">@T(item.Role)</p></DocCard>
+        </DocSection>
+        <DocSection Id="solucion" Icon="bi-diagram-3" Title="@T("Solución y arquitectura", "Solution and architecture")">
+            <p class="doc-text scroll-reveal">@T(item.Solution)</p>
+            <div class="doc-callout scroll-reveal">
+                <strong>@T("Flujo conceptual", "Conceptual flow")</strong>
+                <p class="mb-0 mt-2">@T(item.Flow)</p>
+            </div>
+        </DocSection>
+        <DocSection Id="resultados" Icon="bi-check2-square" Title="@T("Estado y resultados", "Status and results")">
+            <DocCard><p class="mb-0">@T(item.Result)</p></DocCard>
+            <p class="doc-note mt-4">@T("Descripción pública de alto nivel; no se incluyen datos de clientes, planos, código ni registros internos.", "Public high-level description; no client data, drawings, source code or internal records are included.")</p>
+        </DocSection>
+    </DocPage>
+}
+else
+{
+    <PageTitle>@T("Proyecto no encontrado", "Project not found")</PageTitle>
+    <div class="container mt-4">
+        <h1>@T("Proyecto no encontrado", "Project not found")</h1>
+        <a href="projects" class="btn btn-outline-primary">@T("Volver a proyectos", "Back to projects")</a>
+    </div>
+}
+
+@code {
+    [Parameter] public string? Slug { get; set; }
+    private CaseStudy? Current => Cases.FirstOrDefault(x => x.Slug == Slug);
+    private record CaseStudy(string Slug, (string Es, string En) Name, (string Es, string En) Subtitle,
+        (string Es, string En) Status, string Icon, string[] Tags, (string Es, string En) Problem,
+        (string Es, string En) Role, (string Es, string En) Solution, (string Es, string En) Flow,
+        (string Es, string En) Result);
+    private static readonly CaseStudy[] Cases =
+    {
+        new("materials", ("Gestión de materiales", "Materials planning"), ("Digitalización de la integración industrial", "Digital tools for industrial integration"), ("Uso profesional personal", "Personal professional use"), "bi-boxes", new[] { "ASP.NET Core", "React", "SQL Server", "Excel", "BOM" },
+            ("La información de materiales estaba dispersa entre BOM, inventario físico, reportes SAP y prioridades de instalación.", "Material information was scattered across BOMs, physical inventory, SAP reports and installation priorities."),
+            ("Desarrollé herramientas propias y coordiné seguimiento y distribución con ingeniería, almacén y logística. Las compras dependían de los responsables autorizados.", "I developed personal tools and coordinated material tracking and allocation with engineering, warehouse and logistics teams. Purchases remained subject to authorized teams."),
+            ("Importación de reportes, conciliación de BOM contra existencias, seguimiento de cobertura, control de movimientos y herramientas, alertas y dashboards. SAP se consulta mediante exportaciones, sin escritura directa.", "Report import, BOM-to-inventory reconciliation, coverage tracking, movement and tool records, alerts and dashboards. SAP data is consumed through exports without direct writes."),
+            ("BOM y reportes → conciliación → cobertura y prioridades → seguimiento", "BOM and reports → reconciliation → coverage and priorities → tracking"),
+            ("Las herramientas facilitaron la detección anticipada de faltantes y redujeron trabajo manual de reportes. Uso personal en mis responsabilidades, no despliegue corporativo multiusuario.", "The tools helped identify shortages early and reduce manual reporting work. Personal use within my responsibilities, not a corporate multi-user deployment.")),
+        new("robotic-cell", ("Celda robotizada", "Robotic cell"), ("Automatización de estaciones de prensado", "Press station automation"), ("Validación en pruebas", "Trial validation"), "bi-robot", new[] { "Siemens S7-1200", "TIA Portal", "FANUC", "PROFINET" },
+            ("Automatizar operaciones de prensado y cambios de moldes para distintos modelos, con trazabilidad de producción.", "Automate pressing operations and mold changes for different models, with production traceability."),
+            ("Participé en programación PLC y robot, secuencias, comunicación e integración funcional. El diseño mecánico y los requisitos de proceso se definieron con otras áreas.", "I contributed to PLC and robot programming, sequences, communication and functional integration. Mechanical design and process requirements were defined with other teams."),
+            ("PLC Siemens S7-1200 y robot FANUC de seis ejes comunicados por PROFINET. La selección por número de parte establece la secuencia; señales de confirmación coordinan prensado, movimiento y cambio de moldes.", "A Siemens S7-1200 PLC and six-axis FANUC robot communicate over PROFINET. Part selection establishes the sequence; confirmation signals coordinate pressing, motion and mold changes."),
+            ("Referencia → PLC → señales con robot → secuencia → registro", "Part selection → PLC → robot handshake → sequence → tracking"),
+            ("Se validaron distintos modelos en pruebas y se observó una reducción de operadores requeridos en los ensayos. El proyecto fue cancelado; no se atribuyen ahorros sostenidos ni producción permanente.", "Different models were validated in trials and fewer operators were required during testing. The project was canceled; no sustained savings or production are claimed.")),
+        new("terminal-validation", ("Validación de terminales", "Terminal validation"), ("Poka-yoke de manufactura", "Manufacturing error-proofing"), ("Implementación reportada", "Reported implementation"), "bi-shield-check", new[] { "ESP32", "C#", "Pogo pins", "Pneumatics" },
+            ("Evitar el prensado de componentes incorrectos para la orden de producción.", "Prevent crimping the wrong component for a production order."),
+            ("Desarrollé la lógica de validación e integración de la aplicación con el controlador embebido. El dispositivo de contacto se diseñó con apoyo de otras áreas.", "I developed validation logic and the application-to-controller integration. The contact fixture was designed with support from other teams."),
+            ("La aplicación interpreta la orden escaneada y transmite la referencia esperada. El ESP32 verifica la respuesta de contactos pogo pins y habilita o inhibe funcionalmente el prensado.", "The application interprets a scanned work order and sends the expected part. The ESP32 checks pogo-pin contacts and functionally enables or inhibits crimping."),
+            ("Orden → referencia → contacto físico → validación → habilitación", "Order → expected part → physical contact → validation → enable"),
+            ("Integrado en estaciones de prensado para prevenir errores de componente. No se publica un porcentaje de defectos evitados ni se presenta como circuito certificado de seguridad.", "Integrated into crimping stations to prevent component errors. No defect reduction percentage is published and it is not presented as a certified safety circuit.")),
+        new("visual-measurement", ("Medición visual", "Visual measurement"), ("Asistencia dimensional con LED y LiDAR", "LED and LiDAR dimensional assistance"), ("Prototipo funcional", "Functional prototype"), "bi-rulers", new[] { "ESP32-S3", "WS2812", "LiDAR", "C#" },
+            ("La medición manual y las variaciones de material dificultaban validar las tolerancias de corte de cables.", "Manual measurement and material variation made cable cutting tolerances difficult to verify."),
+            ("Analicé el proceso, diseñé el sistema electrónico y desarrollé la lógica y la interfaz. Realicé pruebas con piezas reales.", "I analyzed the process, designed the electronics and developed the logic and interface. I tested real parts."),
+            ("La aplicación comunica el nominal y tolerancias al ESP32, que controla una guía LED y recibe datos LiDAR. Se estudió el efecto de la tensión y relajación del cable.", "The application sends nominal length and tolerances to the ESP32, which drives an LED guide and receives LiDAR data. Cable tension and relaxation effects were studied."),
+            ("Nominal y tolerancias → controlador → LED y LiDAR → indicación", "Nominal and tolerances → controller → LED and LiDAR → indication"),
+            ("Se completó un prototipo funcional y se documentaron pruebas; no llegó a producción permanente. No se afirma precisión metrológica certificada ni reducción comprobada de scrap.", "A functional prototype was completed and trials documented; it did not reach sustained production. No certified measurement accuracy or proven scrap reduction is claimed.")),
+        new("brun0", ("Brun0", "Brun0"), ("Orquestación de desarrollo multiagente", "Multi-agent development orchestration"), ("Desarrollo inicial", "Early development"), "bi-diagram-3", new[] { ".NET", "Blazor", "AI orchestration", "Git" },
+            ("Coordinar agentes de IA sin perder contexto ni mezclar responsabilidades de desarrollo y auditoría.", "Coordinate AI agents without losing context or mixing development and audit responsibilities."),
+            ("Defino la visión y los requerimientos de Brun0 como proyecto personal.", "I define Brun0's vision and requirements as a personal project."),
+            ("La propuesta parte de un dashboard de proyectos, tareas, reportes y aprobaciones. Prevé separar gestión y desarrollo de auditoría independiente, con contexto persistente y supervisión humana.", "The proposal starts with a dashboard for projects, tasks, reports and approvals. It aims to separate management and development from independent auditing, with persistent context and human oversight."),
+            ("Requerimiento → planificación → desarrollo → auditoría → aprobación", "Requirement → planning → development → audit → approval"),
+            ("En etapa inicial. La integración de agentes, autonomía y reportes programados son objetivos pendientes de validar, no capacidades demostradas.", "In early development. Agent integration, autonomy and scheduled reports are goals awaiting validation, not demonstrated capabilities."))
+    };
+}

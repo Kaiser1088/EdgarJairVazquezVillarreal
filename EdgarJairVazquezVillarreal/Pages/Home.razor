@@ -2,7 +2,7 @@
 @inject EdgarJairVazquezVillarreal.Services.LanguageService LangApp
 @implements IDisposable
 
-<PageTitle>Edgar Jair Vazquez V. — @LangApp.Get("HeroRole1")</PageTitle>
+<PageTitle>Edgar Jair Vázquez Villarreal — @LangApp.Get("HeroRole1")</PageTitle>
 
 <!-- ── Hero ───────────────────────────────────────────────────────── -->
 <section class="hero">
@@ -11,7 +11,7 @@
             <p class="hero-eyebrow scroll-reveal">@LangApp.Get("HeroGreeting")</p>
 
             <h1 class="hero-name scroll-reveal">
-                Edgar Jair <span class="text-gradient d-block">Vazquez Villarreal</span>
+                Edgar Jair <span class="text-gradient d-block">Vázquez Villarreal</span>
             </h1>
 
             <!-- El texto lo teclea js/animations.js a partir de data-typed -->
@@ -26,17 +26,16 @@
                 <a href="projects" class="btn btn-primary">
                     <i class="bi bi-grid-1x2-fill me-2"></i>@LangApp.Get("ViewProjects")
                 </a>
-                <a href="ImagenesDocs/CVEdgarJairVazquezVillarreal.pdf"
-                   class="btn btn-outline-primary" target="_blank">
-                    <i class="bi bi-file-earmark-pdf-fill me-2"></i>@LangApp.Get("DownloadCV")
+                <a href="experience" class="btn btn-outline-primary">
+                    <i class="bi bi-briefcase me-2"></i>@LangApp.Get("NavExperience")
                 </a>
             </div>
 
             <div class="hero-social scroll-reveal">
-                <a href="https://github.com/Kaiser1088" target="_blank" aria-label="GitHub">
+                <a href="https://github.com/Kaiser1088" target="_blank" rel="noopener" aria-label="GitHub">
                     <i class="bi bi-github"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/edgar-vazquez-83b9431b8/" target="_blank" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/edgar-vazquez-83b9431b8/" target="_blank" rel="noopener" aria-label="LinkedIn">
                     <i class="bi bi-linkedin"></i>
                 </a>
                 <a href="contact" aria-label="@LangApp.Get("NavContact")">
@@ -217,26 +216,6 @@
     </div>
 </section>
 
-<!-- ── Cifras ─────────────────────────────────────────────────────── -->
-<section class="stat-band scroll-reveal">
-    <div class="stat">
-        <div class="stat-value"><span class="counter" data-target="2">2</span></div>
-        <div class="stat-label">@LangApp.Get("StatErp")</div>
-    </div>
-    <div class="stat">
-        <div class="stat-value"><span class="counter" data-target="120">120</span>+</div>
-        <div class="stat-label">@LangApp.Get("StatEndpoints")</div>
-    </div>
-    <div class="stat">
-        <div class="stat-value"><span class="counter" data-target="900">900</span>+</div>
-        <div class="stat-label">@LangApp.Get("StatTests")</div>
-    </div>
-    <div class="stat">
-        <div class="stat-value">CSWP</div>
-        <div class="stat-label">@LangApp.Get("StatCswp")</div>
-    </div>
-</section>
-
 <!-- ── Proyectos destacados ───────────────────────────────────────── -->
 <section class="home-section">
     <div class="section-head scroll-reveal">
@@ -255,7 +234,7 @@
                         <div class="d-flex align-items-center mb-3">
                             <div class="featured-icon"><i class="bi @project.Icon"></i></div>
                             <div>
-                                <h3 class="h5 card-title mb-0">@project.Name</h3>
+                                <h3 class="h5 card-title mb-0">@LangApp.Get(project.NameKey)</h3>
                                 <div class="featured-subtitle">@LangApp.Get(project.SubtitleKey)</div>
                             </div>
                         </div>
@@ -303,8 +282,6 @@
 </section>
 
 @code {
-    private record FeaturedProject(string Name, string Icon, string SubtitleKey, string DescKey, string Href, string[] Tags, bool Wide = false);
-
     private record ExploreLink(string TitleKey, string Icon, string Href, (string Es, string En) Detail);
 
     // Frases que se teclean en el hero
@@ -316,15 +293,7 @@
         LangApp.Get("HeroRole4"),
     };
 
-    private static readonly FeaturedProject[] Featured =
-    {
-        new("CNCIMS", "bi-vector-pen", "ProjCncSubtitle", "ProjCncDesc", "docs/cncims",
-            new[] { "C# / .NET 10", "WPF", "ESP32-S3", "FluidNC", "G-code", "DXF" }, Wide: true),
-        new("VAVILL", "bi-buildings", "ProjVavillSubtitle", "ProjVavillDesc", "docs/vavill",
-            new[] { ".NET 8", "Blazor WebAssembly", "RCL Modular", "SQL Server" }),
-        new("EsmeraldaPoint", "bi-shop", "ProjEsmeraldaSubtitle", "ProjEsmeraldaDesc", "docs/esmeraldapoint",
-            new[] { "ASP.NET Core 10", "Blazor", "WPF", "PostgreSQL" }),
-    };
+    private static IReadOnlyList<EdgarJairVazquezVillarreal.Services.PortfolioCatalog.FeaturedProject> Featured => EdgarJairVazquezVillarreal.Services.PortfolioCatalog.Featured;
 
     private static readonly ExploreLink[] Explore =
     {
