@@ -1,0 +1,99 @@
+<div class="engineering-lab">
+    <div class="lab-header">
+        <div>
+            <div class="lab-kicker">@T("SIMULACIÓN / CONTROL SECUENCIAL", "SIMULATION / SEQUENCE CONTROL")</div>
+            <h3>@T("Celda de transferencia", "Transfer cell")</h3>
+            <p>@T("Activa las entradas y avanza un paso para observar cómo responde el estado lógico.", "Set the inputs and advance one step to observe the logical response.")</p>
+        </div>
+        <span class="lab-status" aria-live="polite">@StateName</span>
+    </div>
+    <div class="lab-layout">
+        <div class="lab-schematic">
+            <svg viewBox="0 0 360 180" role="img" aria-label="@T("Celda conceptual de transferencia con dos estaciones", "Conceptual transfer cell with two stations")">
+                <rect x="20" y="126" width="100" height="26" rx="3" class="lab-machine" />
+                <rect x="240" y="126" width="100" height="26" rx="3" class="lab-machine" />
+                <path d="M30 139H110M250 139H330" class="lab-wire" stroke-dasharray="4 4" />
+                <text x="70" y="171" text-anchor="middle" class="lab-svg-text">S1</text>
+                <text x="290" y="171" text-anchor="middle" class="lab-svg-text">S2</text>
+                <circle cx="70" cy="101" r="5" class="@(PartPresent ? "lab-signal on" : "lab-signal")" />
+                <circle cx="290" cy="101" r="5" class="@(DestinationClear ? "lab-signal on" : "lab-signal")" />
+                <path d="M180 140V102" class="lab-arm" />
+                <path d="@ArmPath" class="lab-arm" />
+                <circle cx="180" cy="102" r="7" class="lab-joint" />
+                <circle cx="@ToolX" cy="105" r="6" class="lab-joint" />
+                @if (PartPresent && Stage == 0)
+                {
+                    <rect x="57" y="110" width="26" height="16" rx="2" class="lab-part" />
+                }
+                @if (Stage == 1 || Stage == 2)
+                {
+                    <rect x="@(ToolX - 13)" y="110" width="26" height="16" rx="2" class="lab-part" />
+                }
+                @if (Stage == 3)
+                {
+                    <rect x="277" y="110" width="26" height="16" rx="2" class="lab-part" />
+                }
+            </svg>
+            <div class="lab-steps">
+                @for (int index = 0; index < 4; index++)
+                {
+                    <span class="@(index == Stage ? "lab-step is-current" : "lab-step")" aria-current="@(index == Stage ? "step" : null)">@T(Steps[index].Es, Steps[index].En)</span>
+                }
+            </div>
+        </div>
+        <div class="lab-controls">
+            <div class="lab-io-label">@T("Entradas virtuales", "Virtual inputs")</div>
+            <label class="lab-input"><span>S1 · @T("Pieza presente", "Part present")</span><input type="checkbox" @bind="PartPresent" disabled="@(Stage != 0)" /></label>
+            <label class="lab-input"><span>S2 · @T("Destino libre", "Destination clear")</span><input type="checkbox" @bind="DestinationClear" disabled="@(Stage == 3)" /></label>
+            <div class="lab-io-label">@T("Salidas / estado", "Outputs / state")</div>
+            <div class="lab-output"><span>Q0.0 · @T("Sujeción", "Grip")</span><strong class="@(Stage is 1 or 2 ? "lab-on" : "")">@(Stage is 1 or 2 ? "ON" : "OFF")</strong></div>
+            <div class="lab-output"><span>Q0.1 · @T("Transferencia", "Transfer")</span><strong class="@(Stage == 2 ? "lab-on" : "")">@(Stage == 2 ? "ON" : "OFF")</strong></div>
+            <div class="lab-actions">
+                <button type="button" class="lab-primary" @onclick="Advance">@T("Siguiente paso", "Next step") <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                <button type="button" class="lab-secondary" @onclick="Reset">@T("Reiniciar", "Reset")</button>
+            </div>
+        </div>
+    </div>
+    <div class="lab-feedback" role="status">@FeedbackText</div>
+    <p class="lab-note">@T("Modelo didáctico independiente, sin conexión a equipos ni funciones de seguridad. No representa el programa PLC de la celda real.", "Independent educational model, with no equipment connection or safety functions. It does not represent the real cell's PLC program.")</p>
+</div>
+
+@code {
+    [Parameter] public bool IsSpanish { get; set; }
+    private bool PartPresent;
+    private bool DestinationClear = true;
+    private int Stage;
+    private int Feedback;
+    private string T(string es, string en) => IsSpanish ? es : en;
+    private static readonly (string Es, string En)[] Steps = { ("Espera", "Wait"), ("Sujeción", "Grip"), ("Transferencia", "Transfer"), ("Entrega", "Release") };
+    private string StateName => T(Steps[Stage].Es, Steps[Stage].En);
+    private int ToolX => Stage < 2 ? 70 : 290;
+    private string ArmPath => Stage < 2 ? "M180 102L130 56L70 105" : "M180 102L230 56L290 105";
+    private string FeedbackText => Feedback switch
+    {
+        1 => T("Esperando la señal S1: activa la presencia de pieza.", "Waiting for S1: activate part presence."),
+        2 => T("Destino ocupado. La transferencia permanece bloqueada.", "Destination occupied. Transfer remains blocked."),
+        3 => T("Pieza sujetada. La siguiente transición requiere destino libre.", "Part gripped. The next transition requires a clear destination."),
+        4 => T("Transferencia habilitada. Avanza para entregar la pieza si el destino sigue libre.", "Transfer enabled. Advance to release the part if the destination remains clear."),
+        5 => T("Ciclo completado. Reinicia o avanza para preparar otra pieza.", "Cycle completed. Reset or advance to prepare another part."),
+        _ => T("Comienza activando S1. Cada pulsación representa una transición de estado.", "Begin by activating S1. Each press represents a state transition.")
+    };
+    private void Advance()
+    {
+        switch (Stage)
+        {
+            case 0:
+                if (!PartPresent) { Feedback = 1; return; }
+                Stage = 1; Feedback = 3; break;
+            case 1:
+                if (!DestinationClear) { Feedback = 2; return; }
+                Stage = 2; Feedback = 4; break;
+            case 2:
+                if (!DestinationClear) { Feedback = 2; return; }
+                Stage = 3; PartPresent = false; DestinationClear = false; Feedback = 5; break;
+            case 3:
+                Reset(); break;
+        }
+    }
+    private void Reset() { Stage = 0; PartPresent = false; DestinationClear = true; Feedback = 0; }
+}
