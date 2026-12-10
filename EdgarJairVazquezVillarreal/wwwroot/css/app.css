@@ -522,11 +522,24 @@ ul.tech-list li::before {
     margin-bottom: 0.9rem;
 }
 
+/* Título profesional, justo debajo del nombre */
+.hero-pitch {
+    max-width: 34rem;
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.15rem, 0.7vw + 0.95rem, 1.45rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
 .hero-role {
     font-family: var(--font-mono);
     font-size: clamp(0.85rem, 0.6vw + 0.75rem, 1.15rem);
     color: var(--text-primary);
-    min-height: 3.4em; /* reserva dos líneas para el texto animado */
+    /* Respaldo de una línea: animations.js reserva el alto real de la frase
+       más larga, para que el texto de abajo no brinque mientras se teclea. */
+    min-height: 1.7em;
     margin-bottom: 1rem;
 }
 .hero-role-prompt {

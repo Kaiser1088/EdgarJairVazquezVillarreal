@@ -38,8 +38,8 @@ namespace EdgarJairVazquezVillarreal.Services
             { "NavProjects",    ("Proyectos",  "Projects")   },
             { "NavExperience",  ("Experiencia","Experience")  },
             { "NavContact",     ("Contacto",   "Contact")    },
-            { "DownloadCV",     ("Descargar CV","Download CV") },
-            { "DownloadCVFull", ("Descargar CV Completo","Download Full CV") },
+            // El CV no se publica en el sitio (el PDF traía el teléfono): se pide por Contacto.
+            { "RequestCV",      ("Solicitar CV actualizado", "Request current resume") },
             { "NotFoundTitle",  ("Página no encontrada", "Page not found") },
             { "NotFoundText",
                 ("La dirección que buscas no existe o cambió de lugar.",
@@ -50,20 +50,20 @@ namespace EdgarJairVazquezVillarreal.Services
             // ══════════════════════════════════════════
             //  HOME — Inicio
             // ══════════════════════════════════════════
-            // Hero
+            // Hero. Las frases de HeroRole* se teclean una por una después del ">".
+            // Hasta unos 35 caracteres caben en una línea en celular; si son más
+            // largas pasan a dos líneas, y eso también funciona.
+            { "SiteRole",     ("Ingeniero Mecatrónico", "Mechatronics Engineer") },
             { "HeroGreeting", ("Hola, soy", "Hi, I'm") },
-            { "HeroRole1", ("Ingeniería mecatrónica", "Mechatronics engineering") },
-            { "HeroRole2", ("Controles e integración industrial", "Controls & industrial integration") },
-            { "HeroRole3", ("Software industrial y sistemas embebidos", "Industrial software & embedded systems") },
-            { "HeroRole4", ("Ingeniería de proyectos", "Project engineering") },
-            { "HeroTagline", ("Diseño e integro soluciones que conectan automatización, electrónica y software industrial. Me interesa transformar problemas técnicos en soluciones útiles para la operación.", "I design and integrate solutions that connect automation, electronics and industrial software. My focus is turning technical challenges into practical engineering solutions.") },
+            { "HeroPitch",    ("Ingeniero Mecatrónico", "Mechatronics Engineer") },
+            { "HeroRole1",    ("arranco líneas de producción",         "commissioning production lines")     },
+            { "HeroRole2",    ("programo PLC y robots",                "programming PLCs & robots")          },
+            { "HeroRole3",    ("escribo software industrial en C#",    "building industrial software in C#") },
+            { "HeroRole4",    ("diseño electrónica a la medida",       "designing custom electronics")       },
+            { "HeroTagline", (
+                "Tengo experiencia en el arranque de líneas de producción automotriz. Si la herramienta no existe, la construyo: de una estación CNC con más de 900 pruebas automatizadas a un ERP modular.",
+                "I have hands-on experience commissioning automotive production lines. If the tool doesn't exist, I build it: from a CNC station with 900+ automated tests to a modular ERP.") },
             { "ViewProjects",   ("Ver proyectos", "View projects") },
-
-            // Cifras
-            { "StatErp",       ("Sistemas ERP desarrollados",      "ERP systems built")         },
-            { "StatEndpoints", ("Endpoints REST en VAVILL",        "REST endpoints in VAVILL")  },
-            { "StatTests",     ("Pruebas automatizadas en CNCIMS", "Automated tests in CNCIMS") },
-            { "StatCswp",      ("Certificación SOLIDWORKS",        "SOLIDWORKS certification")  },
 
             // Sobre mí: perfil
             { "AboutSubtitle", (
@@ -122,9 +122,6 @@ namespace EdgarJairVazquezVillarreal.Services
             { "ProjEsmeraldaSubtitle",
                 ("Sistema de Punto de Venta y ERP",
                  "Point of Sale and ERP System") },
-            { "ProjEsmeraldaDesc",
-                ("Sistema empresarial completo desarrollado desde cero para una tortillería. Cubre ventas, inventario, recursos humanos, proveedores y finanzas, con arquitectura distribuida entre dos ciudades.",
-                 "Full-featured business system built from scratch for a tortilla manufacturer. Covers sales, inventory, HR, suppliers and finance, with a distributed architecture across two cities.") },
 
             // VAVILL
             { "ProjVavillSubtitle", ("ERP modular de manufactura — proyecto personal", "Modular manufacturing ERP — personal project") },
@@ -140,7 +137,6 @@ namespace EdgarJairVazquezVillarreal.Services
             { "ProjCncDesc", ("Recuperación de una máquina de grabado fuera de servicio mediante control embebido, conversión a tres ejes y desarrollo de software CAD/CAM propio.", "Restoration of an out-of-service engraving machine through embedded control, three-axis conversion and custom CAD/CAM development.") },
 
             // Secciones y botones de Proyectos (el detalle de cada tarjeta vive en Projects.razor)
-            { "ProjMoreTitle",   ("Más proyectos",     "More projects")      },
             { "ProjOthersTitle", ("Otros proyectos",   "Other projects")     },
             { "ViewDocsShort",   ("Ver documentación", "View documentation") },
             { "ViewDemo",        ("Ver demo",          "View demo")          },
@@ -157,7 +153,7 @@ namespace EdgarJairVazquezVillarreal.Services
             { "Exp1Company", ("Julian Electric de México", "Julian Electric de México") },
             { "Exp1Intro", ("Enero–diciembre de 2025; residencia formal de junio a diciembre. Desarrollo de automatización, electrónica y software con apoyo directo a manufactura.", "January–December 2025; formal engineering residency from June to December. Automation, electronics and software development with direct manufacturing support.") },
 
-            { "Exp1B1", ("Desarrollo y pruebas de un prototipo de asistencia visual para medición de cable mediante LED y LiDAR; no liberado a producción permanente.", "Development and testing of a cable measurement assistance prototype using LEDs and LiDAR; not released to sustained production.") },
+            { "Exp1B1", ("Desarrollo y pruebas de un prototipo funcional de asistencia visual para medición de cable con LED y LiDAR.", "Development and testing of a functional cable measurement assistance prototype using LEDs and LiDAR.") },
             { "Exp1B2", ("Diseño y prototipado de tarjetas electrónicas modulares basadas en ESP32, optoacopladores y relevadores para aplicaciones de control.", "Design and prototyping of modular ESP32-based electronic boards with optocouplers and relays for control applications.") },
             { "Exp1B3", ("Desarrollo de aplicaciones C#/.NET con SQL Server para trazabilidad y gestión de información industrial.", "Development of C#/.NET applications with SQL Server for traceability and industrial information management.") },
             { "Exp1B4", ("Desarrollo de herramientas de inventario y gestión de activos IT, asignaciones, mantenimiento y auditorías.", "Development of IT asset and inventory tools for assignments, maintenance and audits.") },

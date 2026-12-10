@@ -92,9 +92,75 @@
         return (el.getAttribute('data-typed') || '').split('|').filter(Boolean);
     }
 
+    // Reserva en el contenedor el alto de la frase más larga, medido en el
+    // ancho actual. Así el texto de abajo no brinca mientras se teclea, sin
+    // importar cuánto midan las frases ni en qué idioma estén.
+    var typedBoxes = new Map();   // elemento tecleado → su contenedor
+    var boxWidths = new WeakMap(); // contenedor → último ancho medido
+
+    function reserveHeight(el) {
+        var box = el.parentElement;
+        if (!box) return;
+        var current = el.textContent;
+        box.style.minHeight = '0px';
+        var tallest = 0;
+        phrasesOf(el).forEach(function (phrase) {
+            el.textContent = phrase;
+            tallest = Math.max(tallest, box.offsetHeight);
+        });
+        el.textContent = current;
+        box.style.minHeight = tallest ? tallest + 'px' : '';
+    }
+
+    function reserveAll() {
+        typedBoxes.forEach(function (box, el) {
+            if (el.isConnected) reserveHeight(el);
+        });
+    }
+
+    // Vuelve a medir cuando cambia el ancho del contenedor (ventana, giro del
+    // celular, cambio de diseño). Los cambios de alto se ignoran: son la propia
+    // reserva. La medición va en el siguiente cuadro para no encadenar avisos.
+    var boxObserver = ('ResizeObserver' in window) ? new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) {
+            var box = entry.target;
+            var width = Math.round(entry.contentRect.width);
+            if (boxWidths.get(box) === width) return;
+            boxWidths.set(box, width);
+            requestAnimationFrame(function () {
+                var el = box.querySelector('[data-typed]');
+                if (el && el.isConnected) reserveHeight(el);
+            });
+        });
+    }) : null;
+
+    if (!boxObserver) {
+        var resizeTimer = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(reserveAll, 150);
+        });
+    }
+    // La fuente monoespaciada puede llegar después del primer cálculo
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveAll);
+
+    function trackTyped(el) {
+        // Suelta los de páginas anteriores (Blazor ya los quitó del DOM)
+        typedBoxes.forEach(function (box, other) {
+            if (other.isConnected) return;
+            if (boxObserver) boxObserver.unobserve(box);
+            typedBoxes.delete(other);
+        });
+        if (typedBoxes.has(el) || !el.parentElement) return;
+        typedBoxes.set(el, el.parentElement);
+        if (boxObserver) boxObserver.observe(el.parentElement);
+    }
+
     function startTyping(el) {
         var run = (typingRun.get(el) || 0) + 1;
         typingRun.set(el, run);
+        trackTyped(el);
+        reserveHeight(el);
 
         if (!animate) {
             el.textContent = phrasesOf(el)[0] || '';

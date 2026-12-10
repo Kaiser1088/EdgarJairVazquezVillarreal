@@ -2,7 +2,7 @@
 @inject EdgarJairVazquezVillarreal.Services.LanguageService LangApp
 @implements IDisposable
 
-<PageTitle>Edgar Jair Vázquez Villarreal — @LangApp.Get("HeroRole1")</PageTitle>
+<PageTitle>Edgar Jair Vázquez Villarreal — @LangApp.Get("SiteRole")</PageTitle>
 
 <!-- ── Hero ───────────────────────────────────────────────────────── -->
 <section class="hero">
@@ -13,6 +13,9 @@
             <h1 class="hero-name scroll-reveal">
                 Edgar Jair <span class="text-gradient d-block">Vázquez Villarreal</span>
             </h1>
+
+            <!-- Título profesional, justo debajo del nombre -->
+            <p class="hero-pitch scroll-reveal">@LangApp.Get("HeroPitch")</p>
 
             <!-- El texto lo teclea js/animations.js a partir de data-typed -->
             <p class="hero-role scroll-reveal">

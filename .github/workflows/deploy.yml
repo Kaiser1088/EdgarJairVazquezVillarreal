@@ -37,6 +37,19 @@ jobs:
           touch release/wwwroot/.nojekyll
           # Copy index.html as 404.html so Blazor router handles deep-link navigation
           cp release/wwwroot/index.html release/wwwroot/404.html
+          # Una copia de index.html por ruta (about.html, docs/cncims.html…): GitHub Pages
+          # sirve /about desde about.html con código 200. Sin esto la página se ve gracias
+          # a 404.html, pero responde 404 y los buscadores no la indexan.
+          # Las rutas salen de los @page y de los casos de IndustrialCaseDoc.
+          export LC_ALL=C.UTF-8
+          src=EdgarJairVazquezVillarreal
+          routes=$(grep -rhoP '@page\s+"/\K[^"{]+(?=")' "$src" --include=*.razor | grep -vx 'not-found')
+          slugs=$(grep -oP 'new\("\K[a-z0-9-]+(?=", \()' "$src/Pages/IndustrialCaseDoc.razor" | sed 's|^|docs/industrial/|')
+          for r in $routes $slugs; do
+            mkdir -p "release/wwwroot/$(dirname "$r")"
+            cp release/wwwroot/index.html "release/wwwroot/$r.html"
+            echo "Ruta con copia: /$r"
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

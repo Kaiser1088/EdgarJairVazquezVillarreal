@@ -51,7 +51,7 @@
         </div>
     </div>
     <div class="lab-feedback" role="status">@(Step == 0 ? T("Origen del ejemplo.", "Sample origin.") : Moves[Step].Rapid ? T("Desplazamiento rápido, sin mecanizado.", "Rapid positioning, without cutting.") : T("Interpolación lineal en el plano XY.", "Linear interpolation in the XY plane."))</div>
-    <p class="lab-note">@T("Ejemplo sintético de movimientos XY predefinidos. No interpreta archivos, no valida un programa CNC completo ni genera instrucciones para ejecutar en una máquina real.", "Synthetic example of predefined XY moves. It does not parse files, validate a complete CNC program or generate instructions for a real machine.")</p>
+    <p class="lab-note">@T("Ejemplo simplificado con movimientos XY predefinidos; no es el software CAM real.", "Simplified example with predefined XY moves; not the actual CAM software.")</p>
 </div>
 
 @code {
