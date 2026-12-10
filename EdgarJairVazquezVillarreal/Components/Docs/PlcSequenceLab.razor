@@ -1,99 +1,471 @@
+@implements IDisposable
+@inject IJSRuntime JS
+
 <div class="engineering-lab">
     <div class="lab-header">
         <div>
             <div class="lab-kicker">@T("SIMULACIÓN / CONTROL SECUENCIAL", "SIMULATION / SEQUENCE CONTROL")</div>
-            <h3>@T("Celda de transferencia", "Transfer cell")</h3>
-            <p>@T("Activa las entradas y avanza un paso para observar cómo responde el estado lógico.", "Set the inputs and advance one step to observe the logical response.")</p>
+            <h3>@T("Cambio de molde por orden", "Order-driven mold change")</h3>
+            <p>@T("Escanea una orden: el PLC identifica el molde de ese modelo y el robot lo coloca en la prensa, donde se queda hasta el siguiente cambio de modelo.", "Scan an order: the PLC identifies that model's mold and the robot sets it in the press, where it stays until the next model change.")</p>
         </div>
-        <span class="lab-status" aria-live="polite">@StateName</span>
+        <span class="lab-status">@StateName</span>
     </div>
-    <div class="lab-layout">
+    <div class="lab-layout lab-layout-scene">
         <div class="lab-schematic">
-            <svg viewBox="0 0 360 180" role="img" aria-label="@T("Celda conceptual de transferencia con dos estaciones", "Conceptual transfer cell with two stations")">
-                <rect x="20" y="126" width="100" height="26" rx="3" class="lab-machine" />
-                <rect x="240" y="126" width="100" height="26" rx="3" class="lab-machine" />
-                <path d="M30 139H110M250 139H330" class="lab-wire" stroke-dasharray="4 4" />
-                <text x="70" y="171" text-anchor="middle" class="lab-svg-text">S1</text>
-                <text x="290" y="171" text-anchor="middle" class="lab-svg-text">S2</text>
-                <circle cx="70" cy="101" r="5" class="@(PartPresent ? "lab-signal on" : "lab-signal")" />
-                <circle cx="290" cy="101" r="5" class="@(DestinationClear ? "lab-signal on" : "lab-signal")" />
-                <path d="M180 140V102" class="lab-arm" />
-                <path d="@ArmPath" class="lab-arm" />
-                <circle cx="180" cy="102" r="7" class="lab-joint" />
-                <circle cx="@ToolX" cy="105" r="6" class="lab-joint" />
-                @if (PartPresent && Stage == 0)
+            <svg class="@SceneClass" viewBox="0 0 360 200" role="img" aria-label="@T("Celda de cambio de molde: el robot toma del almacén el molde que pide la orden y lo coloca en la prensa", "Mold change cell: the robot takes the mold the order calls for from storage and sets it in the press")">
+                <!-- Fondo: piso, malla de seguridad con puerta y bastidor de prensa (tenues) -->
+                <rect class="plc-ground" x="0" y="174" width="360" height="10" />
+                <path class="plc-mesh" d="M18 61V156M30 61V156M42 61V156M54 61V156M66 61V156M78 61V156M90 61V156M102 61V156M114 61V156M126 61V156M138 61V156M150 61V156M174 61V156M186 61V156M8 73H199M8 85H199M8 97H199M8 109H199M8 121H199M8 133H199M8 145H199" />
+                <path class="plc-fence" d="M5 58h236v3H5zM5 156h236v2.5H5zM5 61h3v113H5zM83 61h3v113h-3zM161 61h3v113h-3zM199 61h3v113h-3zM238 61h3v113h-3z" />
+                <!-- Puerta de la celda: abisagrada en el poste derecho; el interruptor S2 va en el del cerrojo -->
+                <g class="plc-gate">
+                    <path class="plc-mesh" d="M212 64V154M221 64V154M230 64V154M203 73H237M203 85H237M203 97H237M203 109H237M203 121H237M203 133H237M203 145H237" />
+                    <rect class="plc-gate-frame" x="203.5" y="63.5" width="33.5" height="91" rx="1" />
+                    <rect class="plc-gate-handle" x="206" y="118" width="2.5" height="12" rx="1.2" />
+                </g>
+                <g class="plc-sensor plc-sensor-s2">
+                    <rect class="plc-sensor-body" x="196" y="96" width="16" height="12" rx="2" />
+                    <circle class="plc-bezel" cx="204" cy="102" r="4.5" />
+                    <circle class="plc-ping" cx="204" cy="102" r="5" />
+                    <circle class="plc-led" cx="204" cy="102" r="3" />
+                    <text class="plc-label" x="220" y="195">S2</text>
+                </g>
+                <g class="plc-press">
+                    <rect class="plc-scene" x="250" y="24" width="8" height="141" />
+                    <rect class="plc-scene" x="306" y="24" width="8" height="141" />
+                    <!-- Carro: baja 70 hasta tocar el molde. El vástago sale del cabezal, que lo tapa. -->
+                    <g class="plc-ram">
+                        <rect class="plc-cast-lo" x="278" y="-60" width="8" height="84" />
+                        <rect class="plc-cast" x="266" y="22" width="32" height="14" rx="1.5" />
+                        <rect class="plc-sheen" x="267" y="26.5" width="30" height="1.2" />
+                        <rect class="plc-steel-lo" x="273" y="36" width="18" height="6" rx="1" />
+                    </g>
+                    <rect class="plc-scene" x="244" y="8" width="76" height="18" rx="3" />
+                    <!-- Contador de piezas de la orden en curso -->
+                    <rect class="plc-ink" x="268" y="11.5" width="28" height="11" rx="1.5" />
+                    <text class="plc-count" x="282" y="20.3">@Pieces.ToString("000")</text>
+                </g>
+                <rect class="plc-hazard" x="116" y="177" width="128" height="4" />
+                <path class="plc-hazard-stripes" d="M118 181l4-4M126 181l4-4M134 181l4-4M142 181l4-4M150 181l4-4M158 181l4-4M166 181l4-4M174 181l4-4M182 181l4-4M190 181l4-4M198 181l4-4M206 181l4-4M214 181l4-4M222 181l4-4M230 181l4-4M238 181l4-4" />
+                <line class="plc-floor" x1="4" y1="174" x2="356" y2="174" />
+
+                <!-- Gabinete de control: PLC y lámparas de E/S; torreta encima -->
+                <g class="plc-cabinet">
+                    <rect class="plc-cast-lo" x="334.5" y="89" width="3" height="7" />
+                    <rect class="plc-cast" x="332" y="51.5" width="8" height="4.5" rx="1.5" />
+                    <rect class="plc-ink" x="331" y="55" width="10" height="32" rx="1.5" />
+                    <rect class="plc-stack plc-stack-r" x="331" y="55" width="10" height="10" rx="1.5" />
+                    <rect class="plc-stack plc-stack-a" x="331" y="66" width="10" height="10" rx="1.5" />
+                    <rect class="plc-stack plc-stack-g" x="331" y="77" width="10" height="10" rx="1.5" />
+                    <rect class="plc-sheen" x="332.6" y="56.5" width="1.6" height="29" rx=".8" />
+                    <rect class="plc-cast" x="332" y="86.5" width="8" height="3" rx="1" />
+                    <rect class="plc-ink" x="318" y="169" width="36" height="5" />
+                    <rect class="plc-struct-lo" x="316" y="96" width="40" height="73" rx="2" />
+                    <rect class="plc-struct" x="318.5" y="98.5" width="35" height="68" rx="1.5" />
+                    <rect class="plc-ink" x="321" y="101.5" width="30" height="12" rx="1" />
+                    <path class="plc-rail" d="M330 103v9M337 103v9M344 103v9" />
+                    <circle class="plc-run" cx="325.5" cy="105" r="1.3" />
+                    <circle class="plc-io plc-io-s1" cx="323.5" cy="123" r="3.2" />
+                    <circle class="plc-io plc-io-s2" cx="323.5" cy="135" r="3.2" />
+                    <circle class="plc-io plc-io-q0" cx="323.5" cy="147" r="3.2" />
+                    <circle class="plc-io plc-io-q1" cx="323.5" cy="159" r="3.2" />
+                    <text class="plc-io-label" x="329.5" y="126.4">S1</text>
+                    <text class="plc-io-label" x="329.5" y="138.4">S2</text>
+                    <text class="plc-io-label" x="329.5" y="150.4">Q0.0</text>
+                    <text class="plc-io-label" x="329.5" y="162.4">Q0.1</text>
+                </g>
+
+                <!-- Lector de órdenes: pantalla con el código y el modelo leído -->
+                <g class="plc-kiosk">
+                    <rect class="plc-struct-lo" x="13" y="171" width="22" height="3" rx="1" />
+                    <rect class="plc-struct-lo" x="22" y="117" width="4" height="54" />
+                    <rect class="plc-struct" x="8" y="88" width="32" height="30" rx="2.5" />
+                    <rect class="plc-ink" x="10.5" y="90.5" width="27" height="19" rx="1.5" />
+                    <path class="plc-bars" d="M13 94.5v11M14.8 94.5v11M15.6 94.5v11M17.6 94.5v11M19.6 94.5v11M20.4 94.5v11M22.4 94.5v11" />
+                    <line class="plc-beam" x1="11.6" y1="95" x2="23.8" y2="95" />
+                    <text class="plc-screen" x="31" y="103.4">@(Required >= 0 ? $"M{Order + 1}" : "--")</text>
+                    <circle class="plc-run" cx="13.5" cy="113.6" r="1.3" />
+                    <path class="plc-rail" d="M18 113.6H35" />
+                    <text class="plc-label" x="24" y="195">@T("ORDEN", "ORDER")</text>
+                </g>
+
+                <!-- Almacén de moldes: mesa baja con tres nidos (x = 64, 96, 128); superficie en y=140 -->
+                <g class="plc-rack">
+                    <path class="plc-struct-lo" d="M54 156h4v15h-4zM134 156h4v15h-4zM51 171h10v3H51zM131 171h10v3h-10z" />
+                    <rect class="plc-struct" x="50" y="146" width="92" height="10" rx="1.5" />
+                    <rect class="plc-plate" x="46.375" y="140.375" width="99.25" height="6.25" rx="1" />
+                    <rect class="plc-sheen" x="47.5" y="141.2" width="97" height="1.2" />
+                    <text class="plc-label" x="96" y="195">@T("MOLDES", "MOLDS")</text>
+                </g>
+
+                <!-- Bancada de la prensa; placa arriba en y=132, nido en x=282. S1 detecta el molde. -->
+                <g class="plc-bed">
+                    <rect class="plc-struct-lo" x="252" y="165" width="60" height="9" rx="1.5" />
+                    <rect class="plc-struct" x="258" y="139" width="48" height="26" />
+                    <path class="plc-struct-lo" d="M262 139h4v26h-4zM298 139h4v26h-4z" />
+                    <rect class="plc-plate" x="254.375" y="132.375" width="55.25" height="6.625" rx="1" />
+                    <rect class="plc-sheen" x="255.5" y="133.2" width="53" height="1.2" />
+                    <rect class="plc-ink" x="270" y="135.5" width="24" height="2" rx="1" />
+                    <g class="plc-sensor plc-sensor-s1">
+                        <rect class="plc-sensor-body" x="274" y="145" width="16" height="12" rx="2" />
+                        <circle class="plc-bezel" cx="282" cy="151" r="4.5" />
+                        <circle class="plc-led" cx="282" cy="151" r="3" />
+                        <text class="plc-label" x="282" y="195">S1</text>
+                    </g>
+                </g>
+
+                <!-- Moldes (20 × 20). Cada uno tiene tres dibujos: en su nido del almacén, en la pinza
+                     y en la prensa; solo se ve el del lugar donde está. El nido vacío deja ver su silueta. -->
+                @for (int m = 0; m < 3; m++)
                 {
-                    <rect x="57" y="110" width="26" height="16" rx="2" class="lab-part" />
+                    var x = SlotX[m];
+                    <g class="@($"plc-slot plc-slot-{Keys[m]}")">
+                        <rect class="plc-ink" x="@(x - 12)" y="143" width="24" height="2" rx="1" />
+                        <rect class="plc-ghost" x="@(x - 9)" y="121" width="18" height="18" rx="2" />
+                        <text class="plc-ghost-id" x="@x" y="134">@Names[m]</text>
+                        <rect class="plc-pick" x="@(x - 14)" y="116" width="28" height="27" rx="4" />
+                        <path class="plc-pick plc-pick-arrow" d="@($"M{x - 4} 105l4 5l4-5")" />
+                    </g>
+                    @Mold(m, x - 10, 120, "plc-at-rack")
+                    @Mold(m, 272, 112, "plc-at-press")
                 }
-                @if (Stage == 1 || Stage == 2)
-                {
-                    <rect x="@(ToolX - 13)" y="110" width="26" height="16" rx="2" class="lab-part" />
-                }
-                @if (Stage == 3)
-                {
-                    <rect x="277" y="110" width="26" height="16" rx="2" class="lab-part" />
-                }
+                <rect class="plc-pick plc-pick-press" x="268" y="108" width="28" height="27" rx="4" />
+
+                <!-- Robot. El brazo se dibuja en la postura de referencia (plegado):
+                     brazo del hombro (180,86) hacia arriba hasta el codo (180,20);
+                     antebrazo del codo hacia abajo hasta la muñeca (180,80);
+                     la herramienta cuelga de la muñeca. -->
+                <g class="plc-robot">
+                    <!-- Base fija: placa al piso, columna y carcasa del hombro -->
+                    <rect class="plc-cast-lo" x="150" y="167" width="60" height="7" rx="1.5" />
+                    <rect class="plc-sheen" x="151" y="167.5" width="58" height="1.2" />
+                    <path class="plc-cast-hi" d="M155.7 171a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M201.7 171a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0" />
+                    <rect class="plc-cast" x="160" y="160" width="40" height="7" rx="1.5" />
+                    <rect class="plc-cast" x="166" y="96" width="28" height="64" />
+                    <rect class="plc-cast-hi" x="166" y="96" width="4" height="64" />
+                    <rect class="plc-cast-lo" x="189" y="96" width="5" height="64" />
+                    <rect class="plc-cast-lo" x="173" y="122" width="14" height="26" rx="2" />
+                    <rect class="plc-link" x="175.5" y="126" width="9" height="3" rx="1" />
+                    <circle class="plc-cast" cx="180" cy="86" r="14" />
+                    <circle class="plc-cast-lo" cx="180" cy="86" r="10.5" />
+                    <path class="plc-arc" d="M168.25 81.72A12.5 12.5 0 0 1 184.28 74.25" />
+                    <g class="plc-j1">
+                        <!-- Brazo: hombro (180,86) arriba al codo (180,20) -->
+                        <path class="plc-link" d="M171 86L173 20A7 7 0 0 1 187 20L189 86A9 8 0 0 1 171 86Z" />
+                        <path class="plc-link-hi" d="M172.3 84L174 24L177 24L175.5 84Z" />
+                        <path class="plc-link-lo" d="M185 84L183.5 24L187 24L188.8 84Z" />
+                        <rect class="plc-link-lo plc-inset" x="177" y="34" width="6" height="40" rx="3" />
+                        <circle class="plc-cap" cx="180" cy="86" r="7.5" />
+                        <circle class="plc-cast-lo" cx="180" cy="86" r="4" />
+                        <circle class="plc-cast-hi" cx="180" cy="86" r="1.6" />
+                        <g class="plc-j2">
+                            <!-- Antebrazo: motor atrás del codo y cuerpo hasta la muñeca (180,80) -->
+                            <rect class="plc-cast-lo" x="174.5" y="6" width="11" height="16" rx="3" />
+                            <path class="plc-rail" d="M176.5 9.5H183.5" />
+                            <path class="plc-link plc-forearm" d="M174 22L175.2 80A4.8 4.8 0 0 0 184.8 80L186 22Z" />
+                            <path class="plc-link-hi" d="M175 30L176.1 76L178.5 76L177.5 30Z" />
+                            <path class="plc-link-lo" d="M183 30L182 76L184.3 76L185.4 30Z" />
+                            <g class="plc-j3">
+                                <!-- Pinza para moldes de 20 de ancho; el fondo del molde queda 44 bajo la muñeca -->
+                                <g class="plc-tool">
+                                    <rect class="plc-cast-lo" x="176" y="80" width="8" height="11" />
+                                    <rect class="plc-cast" x="171" y="90" width="18" height="5" rx="1" />
+                                    <rect class="plc-grip" x="162" y="95.5" width="36" height="8" rx="2" />
+                                    <rect class="plc-sheen" x="163.5" y="96.5" width="33" height="1.3" rx=".6" />
+                                    <path class="plc-rail" d="M165 100.5H195" />
+                                    <g class="plc-finger plc-finger-l">
+                                        <path class="plc-steel" d="M165 101H170V119H167.2L165 116.2Z" />
+                                        <rect class="plc-steel-lo" x="168.8" y="108" width="1.2" height="10" />
+                                    </g>
+                                    <g class="plc-finger plc-finger-r">
+                                        <path class="plc-steel" d="M195 101H190V119H192.8L195 116.2Z" />
+                                        <rect class="plc-steel-lo" x="190" y="108" width="1.2" height="10" />
+                                    </g>
+                                    @for (int m = 0; m < 3; m++)
+                                    {
+                                        @Mold(m, 170, 104, "plc-at-tool")
+                                    }
+                                </g>
+                            </g>
+                            <circle class="plc-cap" cx="180" cy="80" r="5.5" />
+                            <circle class="plc-cast-lo" cx="180" cy="80" r="2.4" />
+                        </g>
+                        <circle class="plc-cap" cx="180" cy="20" r="9.5" />
+                        <circle class="plc-cast-lo" cx="180" cy="20" r="5.5" />
+                        <circle class="plc-link" cx="180" cy="20" r="2.2" />
+                    </g>
+                </g>
             </svg>
             <div class="lab-steps">
-                @for (int index = 0; index < 4; index++)
+                @for (int index = 0; index < Steps.Length; index++)
                 {
                     <span class="@(index == Stage ? "lab-step is-current" : "lab-step")" aria-current="@(index == Stage ? "step" : null)">@T(Steps[index].Es, Steps[index].En)</span>
                 }
             </div>
         </div>
+        <div class="lab-feedback" role="status">@FeedbackText</div>
         <div class="lab-controls">
-            <div class="lab-io-label">@T("Entradas virtuales", "Virtual inputs")</div>
-            <label class="lab-input"><span>S1 · @T("Pieza presente", "Part present")</span><input type="checkbox" @bind="PartPresent" disabled="@(Stage != 0)" /></label>
-            <label class="lab-input"><span>S2 · @T("Destino libre", "Destination clear")</span><input type="checkbox" @bind="DestinationClear" disabled="@(Stage == 3)" /></label>
-            <div class="lab-io-label">@T("Salidas / estado", "Outputs / state")</div>
-            <div class="lab-output"><span>Q0.0 · @T("Sujeción", "Grip")</span><strong class="@(Stage is 1 or 2 ? "lab-on" : "")">@(Stage is 1 or 2 ? "ON" : "OFF")</strong></div>
-            <div class="lab-output"><span>Q0.1 · @T("Transferencia", "Transfer")</span><strong class="@(Stage == 2 ? "lab-on" : "")">@(Stage == 2 ? "ON" : "OFF")</strong></div>
-            <div class="lab-actions">
-                <button type="button" class="lab-primary" @onclick="Advance">@T("Siguiente paso", "Next step") <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-                <button type="button" class="lab-secondary" @onclick="Reset">@T("Reiniciar", "Reset")</button>
+            <div class="lab-group">
+                <div class="lab-io-label">@T("Entradas virtuales", "Virtual inputs")</div>
+                <div class="lab-order">
+                    <span id="plc-order-label">@T("Escanear orden", "Scan order")</span>
+                    <div class="lab-order-options" role="group" aria-labelledby="plc-order-label">
+                        @for (int index = 0; index < 3; index++)
+                        {
+                            var model = index;
+                            <button type="button" class="@(model == Order ? "lab-order-option is-current" : "lab-order-option")" aria-current="@(model == Order ? "true" : null)" aria-disabled="@(CanScan ? null : "true")" @onclick="() => Scan(model)">@T("Modelo", "Model") @(model + 1)</button>
+                        }
+                    </div>
+                </div>
+                <label class="@(DoorLocked ? "lab-input is-locked" : "lab-input")" title="@(DoorLocked ? DoorHint : null)"><span>S2 · @T("Puerta de celda cerrada", "Cell door closed")</span><input type="checkbox" @bind="GuardClosed" @bind:after="GuardChanged" disabled="@DoorLocked" aria-describedby="@(DoorLocked ? "plc-door-hint" : null)" /></label>
+                <span id="plc-door-hint" hidden>@DoorHint</span>
+                <div class="lab-actions">
+                    <button type="button" class="lab-secondary" @onclick="Reset">@T("Reiniciar", "Reset")</button>
+                </div>
+            </div>
+            <div class="lab-group">
+                <div class="lab-io-label">@T("Salidas / estado", "Outputs / state")</div>
+                <div class="lab-output"><span>@T("Molde requerido", "Required mold")</span><strong class="@(Required >= 0 ? "lab-on" : "")">@(Required >= 0 ? Names[Required] : "—")</strong></div>
+                <div class="lab-output"><span>S1 · @T("Molde en prensa", "Mold in press")</span><strong class="@(Installed >= 0 ? "lab-on" : "")">@(Installed >= 0 ? Names[Installed] : "—")</strong></div>
+                <div class="lab-output"><span>Q0.0 · @T("Cambio de molde", "Mold change")</span><strong class="@(Stage is 2 or 3 ? "lab-on" : "")">@(Stage is 2 or 3 ? "ON" : "OFF")</strong></div>
+                <div class="lab-output"><span>Q0.1 · @T("Prensa habilitada", "Press enabled")</span><strong class="@(PressEnabled ? "lab-on" : "")">@(PressEnabled ? "ON" : "OFF")</strong></div>
+                <div class="lab-output"><span>@T("Piezas de la orden", "Pieces in this order")</span><strong class="@(Pieces > 0 ? "lab-on" : "")">@Pieces</strong></div>
             </div>
         </div>
     </div>
-    <div class="lab-feedback" role="status">@FeedbackText</div>
     <p class="lab-note">@T("Modelo didáctico simplificado; no es el programa PLC de la celda real.", "Simplified teaching model; not the real cell's PLC program.")</p>
 </div>
 
 @code {
     [Parameter] public bool IsSpanish { get; set; }
-    private bool PartPresent;
-    private bool DestinationClear = true;
-    private int Stage;
-    private int Feedback;
+
+    // Posturas del brazo (clases at-N de app.css): 0–2 sobre los nidos A–C del almacén
+    private const int Home = 3, Press = 4;
+    // Lo que tarda cada movimiento, con un margen sobre su transición de app.css (ms)
+    private const int ShortMs = 560, LongMs = 960, LiftMs = 400, GripMs = 240, StrokeMs = 480;
+    // Pausas para leer: barrido del lector, molde identificado, entre golpes de prensa y,
+    // con "reducir movimiento", cada cambio de lugar de un molde
+    private const int ScanMs = 700, ReadMs = 900, DwellMs = 950, StillMs = 700;
+    private static readonly int[] SlotX = { 64, 96, 128 };
+    private static readonly string[] Keys = { "a", "b", "c" };
+    private static readonly string[] Names = { "A", "B", "C" };
+    private static readonly (string Es, string En)[] Steps = { ("Espera", "Wait"), ("Lectura", "Scan"), ("Retiro", "Removal"), ("Colocación", "Placement"), ("Producción", "Production") };
+
+    private int Stage;            // índice en Steps
+    private int Note;             // mensaje al pie
+    private int Order = -1;       // modelo de la orden escaneada (0–2)
+    private int Required = -1;    // molde que pide esa orden, ya leída
+    private int Installed = -1;   // molde montado en la prensa
+    private int Held = -1;        // molde en la pinza
+    private int Leaving = -1;     // molde que se está retirando
+    private int Target = Home;    // postura del brazo
+    private int Leg;              // 0 tramo corto · 1 hacia la prensa · 2 de regreso de la prensa
+    private bool Down, Closed, RamDown, Scanning, Waiting;
+    private bool GuardClosed = true;
+    private int Pieces;
+    private int Run;              // cada secuencia nueva deja sin efecto a la anterior
+    private bool ReducedMotion;
+
     private string T(string es, string en) => IsSpanish ? es : en;
-    private static readonly (string Es, string En)[] Steps = { ("Espera", "Wait"), ("Sujeción", "Grip"), ("Transferencia", "Transfer"), ("Entrega", "Release") };
     private string StateName => T(Steps[Stage].Es, Steps[Stage].En);
-    private int ToolX => Stage < 2 ? 70 : 290;
-    private string ArmPath => Stage < 2 ? "M180 102L130 56L70 105" : "M180 102L230 56L290 105";
-    private string FeedbackText => Feedback switch
+    // Se puede escanear mientras el robot está quieto y no hay una lectura en curso
+    private bool CanScan => Stage is 0 or 4 || Waiting;
+    private bool PressEnabled => Stage == 4 && GuardClosed;
+    // Mientras el robot se mueve la puerta no se puede abrir
+    private bool DoorLocked => Stage is 2 or 3;
+    private string DoorHint => T("Puerta bloqueada mientras el robot se mueve.", "Door locked while the robot moves.");
+    // La secuencia está detenida porque falta S2
+    private bool Blocked => !GuardClosed && (Waiting || Stage == 4);
+
+    // La escena es CSS puro: solo lee estas clases (app.css, "LABORATORIO PLC")
+    private string SceneClass
     {
-        1 => T("Esperando la señal S1: activa la presencia de pieza.", "Waiting for S1: activate part presence."),
-        2 => T("Destino ocupado. La transferencia permanece bloqueada.", "Destination occupied. Transfer remains blocked."),
-        3 => T("Pieza sujetada. La siguiente transición requiere destino libre.", "Part gripped. The next transition requires a clear destination."),
-        4 => T("Transferencia habilitada. Avanza para entregar la pieza si el destino sigue libre.", "Transfer enabled. Advance to release the part if the destination remains clear."),
-        5 => T("Ciclo completado. Reinicia o avanza para preparar otra pieza.", "Cycle completed. Reset or advance to prepare another part."),
-        _ => T("Comienza activando S1. Cada pulsación representa una transición de estado.", "Begin by activating S1. Each press represents a state transition.")
-    };
-    private void Advance()
-    {
-        switch (Stage)
+        get
         {
-            case 0:
-                if (!PartPresent) { Feedback = 1; return; }
-                Stage = 1; Feedback = 3; break;
-            case 1:
-                if (!DestinationClear) { Feedback = 2; return; }
-                Stage = 2; Feedback = 4; break;
-            case 2:
-                if (!DestinationClear) { Feedback = 2; return; }
-                Stage = 3; PartPresent = false; DestinationClear = false; Feedback = 5; break;
-            case 3:
-                Reset(); break;
+            var scene = $"plc-cell is-stage-{Stage} at-{Target}";
+            if (Leg == 1) scene += " mv-out";
+            if (Leg == 2) scene += " mv-back";
+            if (Down) scene += " is-down";
+            if (Closed) scene += " is-closed";
+            if (RamDown) scene += " ram-down";
+            if (Scanning) scene += " is-scanning";
+            if (!GuardClosed) scene += " guard-open";
+            if (Blocked) scene += " need-s2";
+            if (Required >= 0) scene += " has-order";
+            if (Installed >= 0) scene += $" has-mold in-{Keys[Installed]}";
+            if (Held >= 0) scene += $" held-{Keys[Held]}";
+            // Molde identificado: se marca en el almacén, o en la prensa si ya está montado
+            if (Required >= 0 && Stage is 1 or 2 or 3) scene += Required == Installed ? " mark-press" : $" req-{Keys[Required]}";
+            return scene;
         }
     }
-    private void Reset() { Stage = 0; PartPresent = false; DestinationClear = true; Feedback = 0; }
+
+    private string FeedbackText
+    {
+        get
+        {
+            var mold = Required >= 0 ? Names[Required] : "";
+            var old = Leaving >= 0 ? Names[Leaving] : "";
+            return Note switch
+            {
+                1 => T("Leyendo la orden…", "Reading the order…"),
+                2 => T($"Orden leída: modelo {Order + 1}. Le corresponde el molde {mold}.", $"Order read: model {Order + 1}. It uses mold {mold}."),
+                3 => T($"Cambio de modelo: el robot retira el molde {old} de la prensa y lo regresa al almacén.", $"Model change: the robot removes mold {old} from the press and returns it to storage."),
+                4 => T($"El robot toma el molde {mold} del almacén y lo coloca en la prensa.", $"The robot takes mold {mold} from storage and sets it in the press."),
+                5 => T($"Molde {mold} en la prensa. Se produce con él hasta el siguiente cambio de modelo.", $"Mold {mold} is in the press. Production runs with it until the next model change."),
+                6 => T($"Mismo modelo: el molde {mold} ya está en la prensa. No hay cambio y la producción sigue.", $"Same model: mold {mold} is already in the press. No change is needed and production continues."),
+                7 => T("Puerta de celda abierta: el robot no inicia el cambio hasta que S2 confirme puerta cerrada.", "Cell door open: the robot will not start the change until S2 confirms the door is closed."),
+                8 => T("Puerta de celda abierta: la prensa se detiene. Cierra la puerta para continuar.", "Cell door open: the press stops. Close the door to continue."),
+                _ => T("Escanea una orden. El PLC determina qué molde lleva ese modelo y el robot lo coloca en la prensa.", "Scan an order. The PLC determines which mold that model needs and the robot sets it in the press.")
+            };
+        }
+    }
+
+    // Dibujo de un molde con la esquina superior izquierda en (x, y). Coordenadas enteras:
+    // un decimal se escribiría con coma en algunos idiomas del navegador y rompería el SVG.
+    private RenderFragment Mold(int m, int x, int y, string place) =>
+        @<g class="@($"plc-mold plc-mold-{Keys[m]} {place}")">
+            <rect class="plc-mold-base" x="@(x - 2)" y="@(y + 16)" width="24" height="4" rx="1" />
+            <rect class="plc-mold-body" x="@x" y="@y" width="20" height="17" rx="2" />
+            <rect class="plc-mold-hi" x="@(x + 2)" y="@(y + 6)" width="2" height="8" rx="1" />
+            <path class="plc-mold-cut" d="@Cavity(m, x, y)" />
+            <text class="plc-mold-id" x="@(x + 10)" y="@(y + 14)">@Names[m]</text>
+        </g>;
+
+    // Cada tipo de molde tiene una cavidad distinta: recta, en V o redonda
+    private static string Cavity(int m, int x, int y) => m switch
+    {
+        0 => $"M{x + 6} {y}v4h8v-4z",
+        1 => $"M{x + 5} {y}l5 5l5-5z",
+        _ => $"M{x + 5} {y}a5 5 0 0 0 10 0z"
+    };
+
+    // Con "reducir movimiento" la escena cambia de golpe (app.css) y el brazo no se mueve. Se consulta
+    // al iniciar cada orden, por si el visitante cambia la preferencia con la página abierta.
+    // Reflect.get lee la propiedad matches sin depender de un script propio.
+    private async Task<bool> PrefersReducedMotion()
+    {
+        try
+        {
+            await using var query = await JS.InvokeAsync<IJSObjectReference>("matchMedia", "(prefers-reduced-motion: reduce)");
+            return await JS.InvokeAsync<bool>("Reflect.get", query, "matches");
+        }
+        catch (JSException) { return ReducedMotion; }
+    }
+
+    // Al salir de la página se detiene la secuencia en curso
+    public void Dispose() => Run++;
+
+    // Escanear una orden arranca la secuencia: lectura, cambio de molde si hace falta y producción
+    private async Task Scan(int model)
+    {
+        if (!CanScan) return;
+        var run = ++Run;
+        Stage = 1; Note = 1; Order = model; Required = -1; Pieces = 0;
+        Scanning = true; Waiting = false; RamDown = false;
+        var motion = PrefersReducedMotion();   // se resuelve durante el barrido del lector
+        if (!await Wait(run, ScanMs)) return;
+        ReducedMotion = await motion;
+        if (run != Run) return;
+        Scanning = false; Required = model; Note = 2;
+        if (!await Wait(run, ReadMs)) return;
+        await Change(run);
+    }
+
+    // Con el molde ya identificado: si es otro, el robot retira el montado y coloca el nuevo
+    private async Task Change(int run)
+    {
+        if (Required == Installed) { Note = 6; await Produce(run); return; }
+        if (!GuardClosed) { Waiting = true; Note = 7; return; }
+        Waiting = false;
+        if (Installed >= 0)
+        {
+            Stage = 2; Note = 3; Leaving = Installed;
+            if (!await Carry(run, Installed, toPress: false)) return;
+        }
+        Stage = 3; Note = 4;
+        if (!await Carry(run, Required, toPress: true)) return;
+        if (!ReducedMotion && !await MoveTo(run, Home)) return;
+        Note = 5;
+        await Produce(run);
+    }
+
+    // La prensa trabaja con el molde montado hasta que llegue otra orden. Con la puerta abierta no arranca.
+    private async Task Produce(int run)
+    {
+        Stage = 4; Waiting = false; RamDown = false;
+        if (!GuardClosed) { Note = 8; return; }
+        if (Note == 8) Note = 5;
+        while (await Wait(run, DwellMs))
+        {
+            if (!ReducedMotion)
+            {
+                RamDown = true;
+                if (!await Wait(run, StrokeMs)) return;
+                RamDown = false;
+            }
+            Pieces = (Pieces + 1) % 1000;
+        }
+    }
+
+    // S2 detiene o reanuda la prensa y, si el cambio esperaba por la puerta, lo deja seguir
+    private Task GuardChanged()
+    {
+        if (Stage == 4) return Produce(++Run);
+        if (Waiting && GuardClosed) return Change(++Run);
+        return Task.CompletedTask;
+    }
+
+    private void Reset()
+    {
+        Run++;
+        Leg = Target == Press ? 2 : 0;
+        Stage = 0; Note = 0; Target = Home; Pieces = 0;
+        Order = Required = Installed = Held = Leaving = -1;
+        Down = Closed = RamDown = Scanning = Waiting = false;
+        GuardClosed = true;
+    }
+
+    // Lleva un molde entre su nido del almacén y la prensa
+    private async Task<bool> Carry(int run, int mold, bool toPress)
+    {
+        if (ReducedMotion)
+        {
+            Installed = toPress ? mold : -1;
+            return await Wait(run, StillMs);
+        }
+        var (from, to) = toPress ? (mold, Press) : (Press, mold);
+        return await MoveTo(run, from)
+            && await Grip(run, close: true, () => { Held = mold; if (!toPress) Installed = -1; })
+            && await MoveTo(run, to)
+            && await Grip(run, close: false, () => { Held = -1; if (toPress) Installed = mold; });
+    }
+
+    private Task<bool> MoveTo(int run, int target)
+    {
+        Leg = target == Press ? 1 : Target == Press ? 2 : 0;
+        Target = target;
+        return Wait(run, Leg == 0 ? ShortMs : LongMs);
+    }
+
+    // Baja, cierra o abre la pinza y sube. El molde cambia de dibujo en el mismo instante
+    // en que el brazo empieza a subir, así nunca se adelanta ni se atrasa respecto de la pinza.
+    private async Task<bool> Grip(int run, bool close, Action handOff)
+    {
+        Down = true;
+        if (!await Wait(run, LiftMs)) return false;
+        Closed = close;
+        if (!await Wait(run, GripMs)) return false;
+        handOff();
+        Down = false;
+        return await Wait(run, LiftMs);
+    }
+
+    // Muestra el estado actual y espera. Devuelve false si otra secuencia tomó el control.
+    private async Task<bool> Wait(int run, int ms)
+    {
+        StateHasChanged();
+        await Task.Delay(ms);
+        return run == Run;
+    }
 }

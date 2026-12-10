@@ -1863,19 +1863,43 @@ hr {
 .lab-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; }
 .lab-schematic { background: var(--primary-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: .75rem; min-width: 0; }
 .lab-schematic svg { width: 100%; height: auto; display: block; }
-.lab-machine { fill: var(--secondary-bg); stroke: var(--border-color); stroke-width: 2; }
-.lab-wire, .lab-axis { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
+/* Laboratorio con escena ilustrada. En tableta y celular la escena va a todo lo ancho y, debajo,
+   el mensaje de la secuencia y los controles. En pantallas anchas los controles pasan a un lado
+   para que la escena y los botones queden a la vista sin desplazarse. */
+.lab-layout-scene { grid-template-columns: minmax(0, 1fr); }
+.lab-layout-scene .lab-schematic svg, .lab-layout-scene .lab-steps { max-width: 640px; margin-inline: auto; }
+/* El mensaje cambia de largo en cada paso: se reserva el alto del más largo (dos renglones; cuatro
+   en celular) para que lo que queda debajo no brinque */
+.lab-layout-scene .lab-feedback { margin-top: 0; display: flex; align-items: center; line-height: 1.6; min-height: calc(3.2em + 1.3rem); }
+.lab-layout-scene .lab-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.75rem; align-items: start; }
+.lab-group { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+@media (max-width: 575.98px) {
+    .lab-layout-scene .lab-controls { grid-template-columns: minmax(0, 1fr); }
+    .lab-layout-scene .lab-feedback { min-height: calc(6.4em + 1.3rem); }
+}
+@media (min-width: 1200px) {
+    .lab-layout-scene { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1.25rem; }
+    .lab-layout-scene .lab-schematic { grid-column: 1; grid-row: 1; }
+    .lab-layout-scene .lab-schematic svg, .lab-layout-scene .lab-steps { max-width: none; }
+    .lab-layout-scene .lab-feedback { grid-column: 1; grid-row: 2; align-self: start; }
+    .lab-layout-scene .lab-controls { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: minmax(0, 1fr); }
+}
+.lab-axis { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
 .lab-svg-text { fill: var(--text-secondary); font-size: 10px; font-family: var(--font-mono); }
-.lab-arm { stroke: var(--text-secondary); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.lab-joint, .lab-part, .lab-tool { fill: var(--accent-color); stroke: var(--primary-bg); stroke-width: 1.5; }
-.lab-signal { fill: var(--text-secondary); }
-.lab-signal.on { fill: var(--accent-color); }
-.lab-steps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-top: .5rem; }
-.lab-step { border-bottom: 2px solid var(--border-color); padding: .3rem .15rem; font-size: .72rem; color: var(--text-secondary); }
+.lab-tool { fill: var(--accent-color); stroke: var(--primary-bg); stroke-width: 1.5; }
+/* Pasos de la secuencia: cinco tramos iguales. En celular se ajustan al texto y ocupan parte del
+   margen del recuadro para caber en un renglón sin achicar la letra. */
+.lab-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin-top: .5rem; }
+.lab-step { border-bottom: 2px solid var(--border-color); padding: .3rem .15rem; font-size: .72rem; color: var(--text-secondary); text-align: center; }
 .lab-step.is-current { color: var(--accent-color); border-color: var(--accent-color); font-weight: 600; }
+@media (max-width: 575.98px) {
+    .lab-layout-scene .lab-steps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem; margin-inline: -.45rem; }
+    .lab-step { padding-inline: 0; }
+}
 .lab-controls { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
 .lab-input, .lab-output { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .8rem; border-bottom: 1px solid var(--border-color); padding: .55rem 0; }
 .lab-input { min-height: 44px; cursor: pointer; }
+.lab-input.is-locked { opacity: .55; cursor: default; }
 .lab-input input { accent-color: var(--accent-color); width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
 .lab-output strong { font-family: var(--font-mono); font-size: .75rem; color: var(--text-secondary); }
 .lab-output strong.lab-on { color: var(--accent-color); }
@@ -1886,6 +1910,13 @@ hr {
 .lab-primary:hover:not(:disabled), .lab-secondary:hover:not(:disabled) { border-color: var(--accent-color); }
 .lab-secondary:hover:not(:disabled) { color: var(--accent-color); }
 .lab-primary:disabled, .lab-secondary:disabled { opacity: .5; cursor: default; }
+/* Órdenes del laboratorio PLC: un botón por modelo; atenuados mientras el robot trabaja */
+.lab-order { display: flex; flex-direction: column; gap: .45rem; font-size: .8rem; border-bottom: 1px solid var(--border-color); padding: .55rem 0 .7rem; }
+.lab-order-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.lab-order-option { border: 1px solid var(--border-color); border-radius: 7px; background: transparent; color: var(--text-primary); padding: .4rem .3rem; font-size: .78rem; font-weight: 600; min-height: 44px; transition: opacity .15s ease; }
+.lab-order-option:hover:not([aria-disabled="true"]) { border-color: var(--accent-color); color: var(--accent-color); }
+.lab-order-option.is-current { border-color: var(--accent-color); color: var(--accent-color); background: rgba(var(--accent-rgb), .10); }
+.lab-order-option[aria-disabled="true"] { opacity: .55; cursor: default; }
 .lab-feedback { margin-top: 1rem; padding: .65rem .85rem; border-left: 2px solid var(--accent-color); background: var(--primary-bg); font-size: .85rem; color: var(--text-primary); }
 .lab-note { margin: .85rem 0 0; font-size: .76rem; color: var(--text-secondary); }
 .lab-grid-line { stroke: var(--border-color); stroke-width: 1; }
@@ -1900,3 +1931,200 @@ hr {
 .lab-code-line span { opacity: .7; width: 1.1rem; text-align: right; }
 .lab-code-line.is-current { background: rgba(var(--accent-rgb), .12); color: var(--accent-color); box-shadow: inset 2px 0 var(--accent-color); }
 @media (max-width: 767.98px) { .lab-layout { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* ╔══════════════════════════════════════════════════════╗
+   ║  LABORATORIO PLC — CAMBIO DE MOLDE POR ORDEN         ║
+   ║  Escena de Components/Docs/PlcSequenceLab.razor.     ║
+   ║  El componente lleva la secuencia y solo cambia      ║
+   ║  clases en la raíz <svg class="plc-cell">: etapa     ║
+   ║  (is-stage-0…4), postura del brazo (at-0…4, is-down, ║
+   ║  is-closed), dónde está cada molde (in-a, held-b…)   ║
+   ║  y señales. El dibujo y el movimiento salen de aquí. ║
+   ╚══════════════════════════════════════════════════════╝ */
+
+/* ── Esqueleto de movimiento (vista lateral) ─────────────────────────────
+   El brazo se mueve con variables registradas que transicionan en la raíz
+   .plc-cell; las articulaciones solo las leen. Así la pinza queda vertical
+   (la muñeca resta lo que giran hombro y codo) y un reinicio a medio
+   movimiento se retoma suave.
+
+     --plc-a1, --plc-b   hombro y codo en la postura "arriba" de cada lugar
+     --plc-da, --plc-db  lo que giran para bajar sobre el nido
+     --plc-ka, --plc-kb  corrección a media bajada: la muñeca baja en línea recta
+     --plc-n             bajar 0 → 1
+     --plc-g             pinza 0 abierta → 1 cerrada
+
+   Geometría (viewBox 0 0 360 200): hombro (180,86) · codo (180,20) · muñeca (180,80)
+   en la postura de referencia, con el brazo plegado. El fondo del molde queda 44
+   bajo la muñeca. Nidos del almacén en x = 64, 96 y 128 (superficie en y=140) y de
+   la prensa en x=282 (y=132). Reposo: muñeca en (144,56).
+
+   Para ir del almacén a la prensa el brazo se pliega y pasa frente al robot. El
+   codo arranca después que el hombro (mv-out) para que el molde cruce por encima
+   de los demás; de regreso (mv-back) termina antes y recorre el mismo camino. */
+@property --plc-a1 { syntax: '<angle>';  inherits: true; initial-value: 11.3deg; }
+@property --plc-b  { syntax: '<angle>';  inherits: true; initial-value: 43.34deg; }
+@property --plc-da { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --plc-db { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --plc-ka { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --plc-kb { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --plc-n  { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --plc-g  { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.plc-cell {
+    /* at-3 · Reposo */
+    --plc-a1: 11.3deg; --plc-b: 43.34deg;
+    --plc-da: 0deg; --plc-db: 0deg; --plc-ka: 0deg; --plc-kb: 0deg;
+    --plc-n: 0; --plc-g: 0;
+
+    --plc-j1: calc(var(--plc-a1) + var(--plc-n) * (var(--plc-da) + var(--plc-ka) * (1 - var(--plc-n))));
+    --plc-j2: calc(var(--plc-b) + var(--plc-n) * (var(--plc-db) + var(--plc-kb) * (1 - var(--plc-n))));
+
+    transition:
+        --plc-a1 var(--plc-t, .5s) cubic-bezier(.5, 0, .5, 1),
+        --plc-b var(--plc-tb, .5s) cubic-bezier(.5, 0, .5, 1) var(--plc-td, 0s),
+        --plc-n .34s cubic-bezier(.45, 0, .2, 1),
+        --plc-da .34s linear, --plc-db .34s linear, --plc-ka .34s linear, --plc-kb .34s linear,
+        --plc-g .18s ease;
+}
+/* at-0…2 · Sobre los nidos A, B y C del almacén */
+.plc-cell.at-0 { --plc-a1: -59.35deg; --plc-b: 140.1deg; --plc-da: -14.2deg; --plc-db: -5.1deg; --plc-ka: 6.09deg; --plc-kb: -12.28deg; }
+.plc-cell.at-1 { --plc-a1: -30.72deg; --plc-b: 87.66deg; --plc-da: -21.18deg; --plc-db: -3.45deg; --plc-ka: 4.5deg; --plc-kb: -8.39deg; }
+.plc-cell.at-2 { --plc-a1: -7.49deg; --plc-b: 53.81deg; --plc-da: -34.01deg; --plc-db: -4.39deg; --plc-ka: 6.9deg; --plc-kb: -10.74deg; }
+/* at-4 · Sobre el nido de la prensa */
+.plc-cell.at-4 { --plc-a1: 43.46deg; --plc-b: -114.08deg; --plc-da: 13.66deg; --plc-db: 6.05deg; --plc-ka: -3.89deg; --plc-kb: 7.06deg; }
+/* Tramos largos, de ida a la prensa y de regreso; los demás son cortos (0.5 s) */
+.plc-cell.mv-out { --plc-t: .9s; --plc-tb: .7s; --plc-td: .2s; }
+.plc-cell.mv-back { --plc-t: .9s; --plc-tb: .7s; }
+.plc-cell.is-down { --plc-n: 1; }
+.plc-cell.is-closed { --plc-g: 1; }
+
+.plc-j1, .plc-j2, .plc-j3 { transform-box: view-box; }
+.plc-j1 { transform-origin: 180px 86px; transform: rotate(var(--plc-j1)); }
+.plc-j2 { transform-origin: 180px 20px; transform: rotate(var(--plc-j2)); }
+.plc-j3 { transform-origin: 180px 80px; transform: rotate(calc(-1 * (var(--plc-j1) + var(--plc-j2)))); }
+
+/* Dedos: dibujados cerrados; abiertos se separan 2.5 px cada uno */
+.plc-finger-l { transform: translateX(calc((1 - var(--plc-g)) * -2.5px)); }
+.plc-finger-r { transform: translateX(calc((1 - var(--plc-g)) * 2.5px)); }
+
+/* Carro de la prensa: cada golpe baja hasta el molde y vuelve a subir */
+.plc-ram { transition: transform .4s cubic-bezier(.55, 0, .45, 1); }
+.plc-cell.ram-down .plc-ram { transform: translateY(70px); }
+
+/* Puerta de la celda: abierta se ve de canto, girada sobre su bisagra */
+.plc-gate { transform-box: view-box; transform-origin: 238px 109px; transition: transform .35s ease; }
+.plc-cell.guard-open .plc-gate { transform: scaleX(.3); }
+
+/* ── Moldes ──────────────────────────────────────────────────────────────
+   Cada tipo tiene tres dibujos (almacén, pinza y prensa) y solo se ve el del
+   lugar donde está. Sin transición: el relevo ocurre con la pinza quieta y
+   los dos dibujos coinciden. */
+.plc-mold { opacity: 0; }
+.plc-cell:not(.in-a):not(.held-a) .plc-mold-a.plc-at-rack, .plc-cell.held-a .plc-mold-a.plc-at-tool, .plc-cell.in-a .plc-mold-a.plc-at-press,
+.plc-cell:not(.in-b):not(.held-b) .plc-mold-b.plc-at-rack, .plc-cell.held-b .plc-mold-b.plc-at-tool, .plc-cell.in-b .plc-mold-b.plc-at-press,
+.plc-cell:not(.in-c):not(.held-c) .plc-mold-c.plc-at-rack, .plc-cell.held-c .plc-mold-c.plc-at-tool, .plc-cell.in-c .plc-mold-c.plc-at-press { opacity: 1; }
+/* Molde identificado por la orden: marco y flecha sobre su nido, o marco en la prensa si ya está montado */
+.plc-pick { fill: none; stroke: var(--accent-color); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .2s ease; }
+.plc-cell.req-a:not(.held-a) .plc-slot-a .plc-pick, .plc-cell.req-b:not(.held-b) .plc-slot-b .plc-pick,
+.plc-cell.req-c:not(.held-c) .plc-slot-c .plc-pick, .plc-cell.mark-press .plc-pick-press { opacity: 1; }
+.plc-cell.req-a .plc-slot-a .plc-pick-arrow, .plc-cell.req-b .plc-slot-b .plc-pick-arrow,
+.plc-cell.req-c .plc-slot-c .plc-pick-arrow { animation: plc-nudge .7s ease-in-out infinite alternate; }
+@keyframes plc-nudge { to { transform: translateY(2.5px); } }
+
+/* ── Lector de órdenes y contador de piezas ──────────────────────────── */
+.plc-bars { fill: none; stroke: var(--plc-lcd-ink); stroke-width: .8; opacity: .45; transition: opacity .2s ease; }
+.plc-screen, .plc-count { fill: var(--plc-lcd); font: 700 9px var(--font-mono); text-anchor: middle; opacity: .6; transition: opacity .2s ease; }
+.plc-cell.has-order .plc-bars, .plc-cell.has-order .plc-screen, .plc-cell.is-stage-4 .plc-count { opacity: 1; }
+/* El haz barre el código mientras se lee la orden */
+.plc-beam { stroke: var(--plc-lcd-red); stroke-width: 1.2; stroke-linecap: round; opacity: 0; }
+.plc-cell.is-scanning .plc-beam { animation: plc-beam .7s ease-in-out; }
+@keyframes plc-beam {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(10px); }
+}
+
+/* ── Sensores: S1 molde en la prensa · S2 puerta cerrada ─────────────── */
+.plc-led { fill: var(--plc-lcd-ink); opacity: .45; transition: fill .2s ease, opacity .2s ease; }
+.plc-cell.has-mold .plc-sensor-s1 .plc-led,
+.plc-cell:not(.guard-open) .plc-sensor-s2 .plc-led { fill: var(--plc-lcd); opacity: 1; }
+/* Aviso: la secuencia está detenida porque falta S2 */
+.plc-ping { fill: none; stroke: var(--accent-color); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.plc-cell.need-s2 .plc-sensor-s2 .plc-ping { animation: plc-ping 1.1s ease-out infinite; }
+@keyframes plc-ping {
+    0% { opacity: .9; transform: scale(.6); }
+    100% { opacity: 0; transform: scale(2.6); }
+}
+
+/* ── Dibujo: celda de prensa con contexto (luz arriba-izquierda) ─────── */
+.plc-cell {
+    display: block; width: 100%; height: auto; --plc-sheen-o: .14;
+    --plc-scene: #131D2E; --plc-scene-line: #1F2C40; --plc-fence: #1A2639; --plc-ground: #0F1828; --plc-floor-line: #33445B;
+    --plc-struct: #24334A; --plc-struct-lo: #19253A; --plc-edge: #34465E; --plc-ink: #0E1622; --plc-plate: #52637B;
+    --plc-cast: #3D4C61; --plc-cast-hi: #5C6E87; --plc-cast-lo: #29364A; --plc-steel: #B4C1D1; --plc-steel-lo: #6E7F96;
+    --plc-link: #10B981; --plc-link-hi: #34D399; --plc-link-lo: #047857; --plc-red: #F87171; --plc-amber: #FBBF24; --plc-green: #34D399;
+    /* Lecturas y LED sobre las pantallas y biseles del lector, el contador, los sensores y el PLC,
+       que son oscuros en los dos temas */
+    --plc-lcd: #34D399; --plc-lcd-ink: #A9B6C7; --plc-lcd-red: #F87171;
+}
+[data-bs-theme="light"] .plc-cell {
+    --plc-sheen-o: .55;
+    --plc-scene: #E4EAF0; --plc-scene-line: #D0D9E2; --plc-fence: #D7DFE8; --plc-ground: #E8EDF2; --plc-floor-line: #B4C1CE;
+    --plc-struct: #D3DCE5; --plc-struct-lo: #B9C5D2; --plc-edge: #A7B4C3; --plc-ink: #2F3B4C; --plc-plate: #A9B7C7;
+    --plc-cast: #6B7B90; --plc-cast-hi: #94A3B8; --plc-cast-lo: #475569; --plc-steel: #94A3B8; --plc-steel-lo: #526174;
+    --plc-link: #059669; --plc-link-hi: #10B981; --plc-link-lo: #047857; --plc-red: #DC2626; --plc-amber: #D97706; --plc-green: #059669;
+}
+/* Fondo: malla de seguridad con su puerta, prensa, piso */
+.plc-scene { fill: var(--plc-scene); stroke: var(--plc-scene-line); stroke-width: 1; }
+.plc-mesh { fill: none; stroke: var(--plc-scene-line); stroke-width: .7; }
+.plc-fence { fill: var(--plc-fence); } .plc-ground { fill: var(--plc-ground); }
+.plc-gate-frame { fill: none; stroke: var(--plc-edge); stroke-width: 1; } .plc-gate-handle { fill: var(--plc-edge); }
+.plc-floor { stroke: var(--plc-floor-line); stroke-width: 1.5; stroke-linecap: round; }
+.plc-hazard { fill: var(--plc-amber); opacity: .5; }
+.plc-hazard-stripes { fill: none; stroke: var(--plc-ground); stroke-width: 2.4; }
+/* Almacén, bancada, lector y gabinete */
+.plc-struct, .plc-plate, .plc-sensor-body { stroke: var(--plc-edge); stroke-width: .75; }
+.plc-struct { fill: var(--plc-struct); } .plc-struct-lo { fill: var(--plc-struct-lo); } .plc-plate { fill: var(--plc-plate); }
+.plc-ink, .plc-bezel { fill: var(--plc-ink); } .plc-sensor-body { fill: var(--plc-cast-lo); }
+.plc-sheen { fill: #fff; opacity: var(--plc-sheen-o); }
+.plc-label, .plc-io-label { fill: var(--text-secondary); font: 700 10px var(--font-mono); }
+.plc-label { text-anchor: middle; } .plc-io-label { font-size: 9.5px; }
+/* Robot: carcasas grises, eslabones esmeralda */
+.plc-cast { fill: var(--plc-cast); } .plc-cast-hi { fill: var(--plc-cast-hi); } .plc-cast-lo { fill: var(--plc-cast-lo); }
+.plc-cap { fill: var(--plc-cast); stroke: var(--plc-cast-hi); stroke-width: 1; }
+.plc-arc { fill: none; stroke: var(--plc-cast-hi); stroke-width: 1.2; stroke-linecap: round; }
+.plc-link { fill: var(--plc-link); } .plc-link-hi { fill: var(--plc-link-hi); } .plc-link-lo { fill: var(--plc-link-lo); }
+.plc-forearm { stroke: var(--plc-link-lo); stroke-width: .9; } .plc-inset { opacity: .45; }
+.plc-grip { fill: var(--plc-cast-lo); stroke: var(--plc-cast-hi); stroke-width: .7; }
+.plc-rail { fill: none; stroke: var(--plc-cast-hi); stroke-width: .8; opacity: .8; }
+.plc-steel { fill: var(--plc-steel); } .plc-steel-lo { fill: var(--plc-steel-lo); }
+/* Moldes: un color y una cavidad por tipo, además de la letra; el nido vacío deja su silueta */
+.plc-mold-a { --plc-m: #F59E0B; --plc-m-lo: #B45309; --plc-m-hi: #FDE68A; }
+.plc-mold-b { --plc-m: #38BDF8; --plc-m-lo: #0369A1; --plc-m-hi: #E0F2FE; }
+.plc-mold-c { --plc-m: #C084FC; --plc-m-lo: #7E22CE; --plc-m-hi: #F3E8FF; }
+.plc-mold-body { fill: var(--plc-m); stroke: var(--plc-m-lo); stroke-width: 1; }
+.plc-mold-base, .plc-mold-cut { fill: var(--plc-m-lo); } .plc-mold-hi { fill: var(--plc-m-hi); opacity: .7; }
+.plc-mold-id, .plc-ghost-id { font: 700 9.5px var(--font-mono); text-anchor: middle; }
+.plc-mold-id { fill: #111827; } .plc-ghost-id { fill: var(--text-secondary); opacity: .55; }
+.plc-ghost { fill: none; stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 2; opacity: .5; }
+/* Gabinete: lámparas de E/S (S1, S2, Q0.0 cambio de molde, Q0.1 prensa habilitada) */
+.plc-run { fill: var(--accent-color); } .plc-cabinet .plc-run { fill: var(--plc-lcd); }
+.plc-io { fill: var(--text-secondary); opacity: .4; stroke: var(--plc-struct-lo); stroke-width: 1; transition: fill .2s ease, opacity .2s ease; }
+.plc-cell.has-mold .plc-io-s1, .plc-cell:not(.guard-open) .plc-io-s2, .plc-cell.is-stage-2 .plc-io-q0,
+.plc-cell.is-stage-3 .plc-io-q0, .plc-cell.is-stage-4:not(.guard-open) .plc-io-q1 { fill: var(--accent-color); opacity: 1; }
+/* Torreta: ámbar en espera y lectura, verde en ciclo; si falta S2 queda solo el rojo */
+.plc-stack { opacity: .2; transition: opacity .2s ease; }
+.plc-stack-r { fill: var(--plc-red); } .plc-stack-a { fill: var(--plc-amber); } .plc-stack-g { fill: var(--plc-green); }
+.plc-cell.is-stage-0 .plc-stack-a, .plc-cell.is-stage-1 .plc-stack-a, .plc-cell.is-stage-2 .plc-stack-g,
+.plc-cell.is-stage-3 .plc-stack-g, .plc-cell.is-stage-4 .plc-stack-g { opacity: 1; }
+.plc-cell.need-s2 .plc-stack-a, .plc-cell.need-s2 .plc-stack-g { opacity: .2; }
+/* El halo va también como contorno: Safari no aplica filter a elementos dentro de un SVG */
+.plc-cell.need-s2 .plc-stack-r { opacity: 1; stroke: var(--plc-red); stroke-opacity: .35; stroke-width: 3; filter: drop-shadow(0 0 3px var(--plc-red)); }
+
+@media (prefers-reduced-motion: reduce) {
+    .plc-cell, .plc-cell * { transition: none !important; animation: none !important; }
+    /* Sin animación, el aviso queda como un anillo fijo y el haz del lector, quieto sobre el código */
+    .plc-cell.need-s2 .plc-sensor-s2 .plc-ping { opacity: .9; transform: scale(1.6); }
+    .plc-cell.is-scanning .plc-beam { opacity: 1; transform: translateY(5px); }
+}
