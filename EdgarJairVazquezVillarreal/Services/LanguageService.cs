@@ -169,7 +169,7 @@ namespace EdgarJairVazquezVillarreal.Services
 
             // Puesto actual. No se publica cliente final, proyecto ni planta: se describe en genérico.
             { "Exp0Status",   ("Actual", "Current") },
-            { "Exp0Title", ("Electromecánico de ensamble", "Electromechanical Assembly Technician") },
+            { "Exp0Title", ("Electromecánico", "Electromechanical Technician") },
             { "Exp0Company", ("Magna · Cosma Innovative Manufacturing Solutions (CIMS)", "Magna · Cosma Innovative Manufacturing Solutions (CIMS)") },
             { "Exp0Period",   ("Jun 2026 – actual", "Jun 2026 – present") },
             { "Exp0Location", ("Ramos Arizpe, Coahuila · asignación internacional en EE. UU.", "Ramos Arizpe, Mexico · international assignment in the USA") },
