@@ -20,7 +20,7 @@ public static class PortfolioCatalog
         new("ProjCncName", "bi-vector-pen", "text-success", "ProjCncSubtitle", "ProjCncDesc", "docs/cncims",
             new[] { "C# / .NET", "WPF", "ESP32-S3", "FluidNC", "G-code", "DXF" }, true, PortfolioDiscipline.Controls | PortfolioDiscipline.Software | PortfolioDiscipline.Electronics),
         new("CaseMaterialsName", "bi-boxes", "text-primary", "CaseMaterialsSubtitle", "CaseMaterialsDesc", "docs/industrial/materials",
-            new[] { "ASP.NET Core", "React", "SQL Server", "BOM" }, Areas: PortfolioDiscipline.Software | PortfolioDiscipline.Projects),
+            new[] { "ASP.NET Core", "React", "SQL Server" }, Areas: PortfolioDiscipline.Software | PortfolioDiscipline.Projects),
         new("CaseRoboticName", "bi-robot", "text-success", "CaseRoboticSubtitle", "CaseRoboticDesc", "docs/industrial/robotic-cell",
             new[] { "Siemens S7-1200", "TIA Portal", "FANUC", "PROFINET" }, Areas: PortfolioDiscipline.Controls),
     };
