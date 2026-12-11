@@ -11,15 +11,9 @@
 
     <DocSection Id="descripcion" Icon="bi-info-circle" Title="@T("Descripción General", "Overview")">
         <p class="doc-lead scroll-reveal">
-            @T("Conversión de una cortadora láser CO2 recuperada en una estación CNC de grabado mecánico para placas de identificación de tableros (lamicoid), con un software CAM de escritorio hecho a la medida. Me encargué de la puesta en marcha completa: hardware, firmware y software.",
-               "Conversion of a salvaged CO2 laser cutter into a mechanical CNC engraving station for control panel nameplates (lamicoid), with a custom desktop CAM application. I handled the full bring-up: hardware, firmware and software.")
+            @T("Recuperé una cortadora láser CO2 que había quedado fuera de servicio y la convertí en una estación CNC de grabado mecánico para placas de identificación. Integré el controlador, los ejes de movimiento y una aplicación de escritorio para preparar y visualizar trayectorias.", "I restored an out-of-service CO2 laser cutter and converted it into a mechanical CNC engraving station for identification plates. I integrated the controller, motion axes and a desktop application for preparing and previewing toolpaths.")
         </p>
 
-        <div class="doc-metrics mt-4">
-            <DocMetric Value="900" Suffix="+" Label="@T("Pruebas automatizadas", "Automated tests")" />
-            <DocMetric Value="47" Label="@T("Pruebas en el protocolo de validación", "Tests in the validation protocol")" />
-            <DocMetric Value="3" Label="@T("Capas: hardware, firmware y software", "Layers: hardware, firmware and software")" />
-        </div>
 
         <p class="doc-note scroll-reveal mt-4">
             <i class="bi bi-shield-lock-fill"></i>
@@ -137,8 +131,7 @@
           "Turns images into toolpaths: binarization, contour detection and Douglas-Peucker simplification.")),
         ("bi-bezier2",
          ("Backplot y corte de contorno", "Backplot & contour cutting"),
-         ("Muestra la trayectoria antes de grabar y genera el corte de contorno en varias pasadas, con puentes.",
-          "Previews the toolpath before engraving and generates multi-pass contour cuts with tabs.")),
+         ("Visualiza la trayectoria antes del grabado. Incluye generación de contornos con varias pasadas y puentes como función del software, pendiente de validación física completa.", "Previews toolpaths before engraving. Includes multi-pass contours and tabs as a software feature awaiting full physical validation.")),
         ("bi-layout-sidebar",
          ("Interfaz tipo CAD", "CAD-style interface"),
          ("Ribbon, árbol de objetos, lienzo y panel de propiedades, con un “radar” del área de trabajo.",
@@ -159,10 +152,8 @@
 
     private static readonly (string Es, string En)[] Quality =
     {
-        ("Más de 900 pruebas automatizadas con xUnit.",
-         "More than 900 automated tests with xUnit."),
-        ("Protocolo de validación con 47 pruebas definidas.",
-         "Validation protocol with 47 defined tests."),
+        ("Pruebas automatizadas con xUnit para la lógica de generación de trayectorias, comunicación y ciclo de trabajo.", "Automated xUnit tests for toolpath generation, communication and job-cycle logic."),
+        ("Protocolo de validación funcional y pruebas físicas de grabado.", "Functional validation protocol and physical engraving trials."),
         ("Expediente técnico del equipo.",
          "Technical file for the equipment."),
     };

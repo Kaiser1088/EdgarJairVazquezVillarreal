@@ -10,8 +10,7 @@
 
     <DocSection Id="descripcion" Icon="bi-info-circle" Title="@T("Descripción General", "Overview")">
         <p class="doc-lead scroll-reveal">
-            @T("Tarjeta de control de diseño propio basada en ESP32-S3. La desarrollé durante mi residencia profesional para estandarizar los proyectos de automatización internos: lleva las señales de 24 V de planta al microcontrolador con aislamiento.",
-               "Self-designed control board based on the ESP32-S3. I developed it during my professional residency to standardize internal automation projects: it brings 24 V plant signals to the microcontroller with isolation.")
+            @T("Durante mi residencia diseñé una tarjeta con ESP32-S3 para reutilizar una misma plataforma de control en diferentes proyectos. La placa adapta señales de 24 V mediante optoacopladores e integra relevadores, puertos UART y conexiones para tiras LED direccionables.", "During my engineering internship, I designed an ESP32-S3 board as a reusable control platform for different projects. The board interfaces with 24 V signals through optocouplers and integrates relays, UART ports and addressable LED strip connections.")
         </p>
 
         <div class="doc-metrics mt-4">
@@ -48,8 +47,7 @@
     <DocSection Id="siguiente" Icon="bi-signpost-split" Title="@T("En Desarrollo", "In Development")">
         <div class="doc-callout scroll-reveal">
             <p class="mb-3">
-                @T("Evolución a una controladora CNC de hasta 6 ejes, pensada para retrofit de máquinas CNC y robótica educativa:",
-                   "Evolution into a CNC controller with up to 6 axes, intended for CNC machine retrofits and educational robotics:")
+                @T("Propuesta de evolución hacia una controladora de movimiento para CNC y robótica educativa:", "Proposed evolution into a motion controller for CNC and educational robotics:")
             </p>
             <ul class="tech-list tech-list-cols">
                 @foreach (var item in NextSteps)
