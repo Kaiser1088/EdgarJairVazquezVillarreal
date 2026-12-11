@@ -11,16 +11,9 @@
 
     <DocSection Id="descripcion" Icon="bi-info-circle" Title="@T("Descripción General", "Overview")">
         <p class="doc-lead scroll-reveal">
-            @T("Proyecto personal de punto de venta y gestión multisucursal para un negocio. Integra ventas, inventario, recursos humanos, proveedores y finanzas.",
-               "Personal point-of-sale and multi-branch management project for a business. It integrates sales, inventory, human resources, suppliers and finance.")
+            @T("Proyecto personal de punto de venta y gestión multisucursal. Su núcleo es una API REST que centraliza catálogo, existencias y movimientos por sucursal, con aplicaciones cliente para consulta y administración.", "Personal point-of-sale and multi-branch management project. Its core is a REST API that centralizes catalog, stock and movements by branch, with client applications for querying and administration.")
         </p>
 
-        <div class="doc-metrics mt-4">
-            <DocMetric Value="5"  Label="@T("Proyectos .NET", ".NET projects")" />
-            <DocMetric Value="20" Label="@T("Tablas en la base de datos", "Database tables")" />
-            <DocMetric Value="6"  Label="@T("Módulos de datos", "Data modules")" />
-            <DocMetric Value="2"  Label="@T("Ciudades conectadas", "Connected cities")" />
-        </div>
     </DocSection>
 
     @if (Gallery.Length > 0)
@@ -32,7 +25,7 @@
 
     <DocSection Id="arquitectura" Icon="bi-diagram-3" Title="@T("Arquitectura", "Architecture")">
         <p class="doc-text scroll-reveal">
-            @T("Es una solución con 5 proyectos en .NET 10:", "A solution with 5 projects on .NET 10:")
+            @T("La solución separa la API, los modelos compartidos y las aplicaciones cliente en .NET:", "The solution separates the API, shared models and client applications in .NET:")
         </p>
         <DocCard>
             <ul class="tech-list">
@@ -51,8 +44,7 @@
             <span class="badge badge-glass">Code First</span>
         </div>
         <p class="doc-text scroll-reveal">
-            @T("Base de datos PostgreSQL con 20 tablas diseñadas y normalizadas, organizadas en 6 módulos:",
-               "PostgreSQL database with 20 designed and normalized tables, organized into 6 modules:")
+            @T("Base de datos PostgreSQL con un modelo relacional organizado por áreas funcionales:", "PostgreSQL database with a relational model organized by functional areas:")
         </p>
         <DocCard>
             <ul class="tech-list tech-list-cols">
@@ -89,7 +81,7 @@
         </div>
     </DocSection>
 
-    <DocSection Id="funcionalidades" Icon="bi-check2-square" Title="@T("Funcionalidades Implementadas", "Implemented Features")">
+    <DocSection Id="funcionalidades" Icon="bi-check2-square" Title="@T("Alcance funcional", "Functional scope")">
         <DocCard>
             <ul class="tech-list tech-list-cols">
                 @foreach (var feature in Features)
@@ -132,8 +124,7 @@
             "Biblioteca de modelos compartidos que usan todos los proyectos, evitando duplicación de código.",
             "Shared model library used by every project, avoiding code duplication."),
         ("TortEsmeralda",
-            "Aplicación de escritorio en WPF que corre en el punto de venta físico en Monclova.",
-            "WPF desktop application that runs at the physical point of sale in Monclova."),
+            "Aplicación de escritorio WPF para el punto de venta.", "WPF desktop application for the point of sale."),
         ("GestionEsmeralda",
             "Back-office en Blazor Server accesible desde cualquier navegador.",
             "Blazor Server back office accessible from any browser."),
@@ -160,8 +151,6 @@
          "Inventory control with minimum stock and movements."),
         ("Sistema de turnos matutino y vespertino con corte de caja.",
          "Morning and evening shift system with cash register closing."),
-        ("Registro de ventas con Mercado Pago integrado.",
-         "Sales recording with Mercado Pago integration."),
         ("Módulo de RRHH con nómina semanal y cálculo de finiquitos.",
          "HR module with weekly payroll and severance calculation."),
         ("Gestión de proveedores con cuentas por pagar.",
@@ -177,14 +166,12 @@
     private static readonly ((string Es, string En) Title, (string Es, string En) Detail)[] Decisions =
     {
         (("Separación cliente-servidor", "Client-server separation"),
-         ("Conexión entre Monclova (POS) y Saltillo (servidor central) conectados por internet.",
-          "Monclova (POS) and Saltillo (central server) connected over the internet.")),
+         ("Separación entre el cliente de punto de venta y los servicios centralizados de datos mediante una API REST.", "Separation between the point-of-sale client and centralized data services through a REST API.")),
         (("Patrón multi-sucursal", "Multi-branch pattern"),
          ("Catálogos y existencias independientes por sucursal.",
           "Independent catalogs and stock per branch.")),
         (("Patrón DTO (Data Transfer Object)", "DTO (Data Transfer Object) pattern"),
-         ("Utilizado exhaustivamente para evitar over-posting y prevenir referencias circulares en JSON.",
-          "Used extensively to avoid over-posting and prevent circular references in JSON.")),
+         ("DTO para definir los contratos de la API y controlar los datos intercambiados con los clientes.", "DTOs to define API contracts and control the data exchanged with clients.")),
         (("Soft Delete", "Soft Delete"),
          ("Implementación de eliminación lógica en lugar de eliminación física para preservar la integridad histórica de los registros.",
           "Logical deletion instead of physical deletion to preserve the historical integrity of records.")),

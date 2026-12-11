@@ -204,14 +204,12 @@
 
 
 
-        new(("App de Gestión Empresarial", "Business Management App"),
-            ("Plataforma integral diseñada para la administración de activos, control de inventarios IT y automatización de flujos de trabajo empresariales.",
-             "Comprehensive platform designed for asset management, IT inventory control, and business workflow automation."),
+        new(("Gestión de activos IT", "IT asset management"),
+            ("Aplicación para registrar equipos, asignaciones, mantenimiento e inventario de activos tecnológicos.", "Application for recording equipment, assignments, maintenance and IT asset inventory."),
             new[] { ".NET 10", "Blazor", "SQL Server" }, Areas: PortfolioDiscipline.Software | PortfolioDiscipline.Projects,
             Bullets: new[]
             {
-                ("Implementación de módulos para cumplimiento CTPAT.",
-                 "Implementation of CTPAT compliance modules."),
+                ("Herramientas de seguimiento de información para auditorías.", "Information tracking tools for audits."),
                 ("Gestión de bases de datos relacionales en SQL Server.",
                  "Relational database management with SQL Server."),
             },
@@ -233,11 +231,9 @@
 
     private static readonly Project[] Personal =
     {
-        new(("Brun0", "Brun0"), ("Plataforma de gestión y orquestación de desarrollo multiagente con auditoría independiente.", "Multi-agent development management and orchestration platform with independent auditing."),
-            new[] { ".NET", "Blazor", "AI orchestration" }, Areas: PortfolioDiscipline.Software | PortfolioDiscipline.Projects, Icon: "bi-diagram-3", DocHref: "docs/industrial/brun0", Status: ("Desarrollo inicial", "Early development")),
-        new(("ERP modular — VAVILL", "Modular ERP — VAVILL"), ("Proyecto personal de gestión empresarial, distinto de la visión futura del grupo VAVILL.", "Personal enterprise management project, separate from the future VAVILL group vision."),
+        new(("ERP modular — VAVILL", "Modular ERP — VAVILL"), ("ERP modular para organizar procesos de manufactura, mantenimiento y administración.", "Modular ERP for organizing manufacturing, maintenance and administration processes."),
             new[] { ".NET", "Blazor", "SQL Server" }, Areas: PortfolioDiscipline.Software | PortfolioDiscipline.Projects, Icon: "bi-buildings", DocHref: "docs/vavill", Status: ("En desarrollo", "In development")),
-        new(("EsmeraldaPoint", "EsmeraldaPoint"), ("Sistema de punto de venta y gestión multisucursal.", "Point-of-sale and multi-branch management system."),
+        new(("EsmeraldaPoint", "EsmeraldaPoint"), ("Sistema de punto de venta con API REST, catálogo, inventario por sucursal e historial de precios.", "Point-of-sale system with a REST API, catalog, branch-level inventory and price history."),
             new[] { "ASP.NET Core", "Blazor", "PostgreSQL" }, Areas: PortfolioDiscipline.Software | PortfolioDiscipline.Projects, Icon: "bi-shop", DocHref: "docs/esmeraldapoint", Status: ("Proyecto personal", "Personal project")),
         new(("Melomania", "Melomania"),
             ("Juego web multijugador en tiempo real para adivinar canciones.",
@@ -257,20 +253,18 @@
     private static readonly Project[] Academic =
     {
         new(("Brazo Robótico de 6 Ejes", "6-Axis Robotic Arm"),
-            ("Diseño 3D integral y construcción física de un manipulador robótico. Implementación de algoritmos de cinemática para control de precisión. (Diseños y prototipo funcional).",
-             "Full 3D design and physical construction of a robotic manipulator. Implementation of kinematics algorithms for precision control. (Designs and functional prototype)."),
+            ("Diseño mecánico, construcción de un prototipo y aplicación de cinemática al movimiento de un brazo robótico de seis ejes.", "Mechanical design, prototype construction and application of kinematics to six-axis robotic arm motion."),
             new[] { "Diseño CAD 3D", "Arduino/C++", "Mecánica" }, Areas: PortfolioDiscipline.Controls | PortfolioDiscipline.Electronics,
             Image: "ImagenesDocs/Robotde6ejes.png", ImageFit: "contain"),
 
-        new(("Diseño Sorteador de Obstáculos", "Obstacle Avoidance Vehicle"),
+        new(("Vehículo con evasión de obstáculos", "Obstacle avoidance vehicle"),
             ("Vehículo capaz de sortear obstáculos utilizando sensores ultrasónicos. Implementación de control PID para corrección de trayectoria y movimientos suaves.",
              "Vehicle capable of avoiding obstacles using ultrasonic sensors. PID control implementation for trajectory correction and smooth movements."),
             new[] { "Control PID", "Ultrasonido", "Embebido" }, Areas: PortfolioDiscipline.Controls | PortfolioDiscipline.Electronics,
             Image: "ImagenesDocs/Diseño sorteador de obstaculos.png"),
 
         new(("Péndulo Invertido", "Inverted Pendulum"),
-            ("Sistema mecatrónico tipo \"Balancín\". Aplicación de teoría de control avanzada para estabilizar verticalmente un sistema inestable mediante retroalimentación.",
-             "Mechatronic \"Rocker\" system. Application of advanced control theory to vertically stabilize an unstable system through feedback."),
+            ("Sistema de control por retroalimentación para estudiar la estabilidad de un péndulo invertido.", "Feedback control system for studying inverted pendulum stability."),
             new[] { "Control Moderno", "Modelado Dinámico", "Actuadores" }, Areas: PortfolioDiscipline.Controls,
             Image: "ImagenesDocs/Balancin.png"),
 
@@ -281,21 +275,7 @@
             Icon: "bi-water"),
     };
 
-    private static readonly MiniProject[] Others =
-    {
-        new("bi-receipt",
-            ("Tracker de viáticos", "Travel expense tracker"),
-            ("Web app de un solo archivo con calendario de tickets, categorías dinámicas, presupuestos por periodo y conversor USD–MXN.",
-             "Single-file web app with a receipt calendar, dynamic categories, per-period budgets and a USD–MXN converter."), PortfolioDiscipline.Software | PortfolioDiscipline.Projects),
-        new("bi-file-earmark-spreadsheet",
-            ("Control de inventario en Excel + VBA", "Inventory control in Excel + VBA"),
-            ("Captura tipo ERP con paneles de entradas, salidas y préstamos, y catálogo precargado desde el BOM.",
-             "ERP-style data entry with panels for receipts, issues and loans, and a catalog preloaded from the BOM."), PortfolioDiscipline.Software | PortfolioDiscipline.Projects),
-        new("bi-tag-fill",
-            ("Placas lamicoid con láser de diodo", "Lamicoid nameplates with a diode laser"),
-            ("Parámetros y plantillas en LightBurn con tipografía de un solo trazo.",
-             "Parameters and templates in LightBurn with a single-stroke typeface."), PortfolioDiscipline.Projects),
-    };
+    private static readonly MiniProject[] Others = Array.Empty<MiniProject>();
 
     // Tarjeta de la rejilla: imagen o ícono, texto, etiquetas y botones opcionales.
     private RenderFragment ProjectCard(Project project) => @<div class="col-md-6 col-lg-4 mb-4">
