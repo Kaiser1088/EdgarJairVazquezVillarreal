@@ -60,7 +60,7 @@ namespace EdgarJairVazquezVillarreal.Services
             { "HeroRole2", ("Grabado CNC de tres ejes", "Three-axis CNC engraving") },
             { "HeroRole3", ("Medición de cable con LiDAR", "Cable measurement with LiDAR") },
             { "HeroRole4", ("Tarjetas de control", "Control boards") },
-            { "HeroTagline", ("Trabajo en la integración de líneas de ensamble automotriz y en el desarrollo de software para manufactura. He creado aplicaciones para validar componentes y rastrear órdenes de producción.", "I work on automotive assembly line integration and software development for manufacturing. I’ve built applications to validate components and track production orders.") },
+            { "HeroTagline", ("Mi experiencia abarca la integración industrial, la automatización, el diseño electrónico y el desarrollo de software. Combino el trabajo en campo con el diseño y desarrollo de sistemas. Disfruto aprender de distintas disciplinas y me interesa seguir creciendo como ingeniero mecatrónico, participando en proyectos de diferentes áreas de la ingeniería.", "My experience spans industrial integration, automation, electronic design and software development. I combine hands-on fieldwork with systems design and development. I enjoy learning from different disciplines and want to keep growing as a mechatronics engineer by working on projects across different areas of engineering.") },
             { "ViewProjects",   ("Ver proyectos", "View projects") },
 
             // Sobre mí: perfil
