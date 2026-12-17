@@ -56,11 +56,11 @@ namespace EdgarJairVazquezVillarreal.Services
             { "SiteRole",     ("Ingeniero Mecatrónico", "Mechatronics Engineer") },
             { "HeroGreeting", ("Hola, soy", "Hi, I'm") },
             { "HeroPitch",    ("Ingeniero Mecatrónico", "Mechatronics Engineer") },
-            { "HeroRole1", ("integro equipos industriales", "I integrate industrial equipment") },
-            { "HeroRole2", ("programo PLC y robots", "I program PLCs and robots") },
-            { "HeroRole3", ("desarrollo software en C#", "I develop software in C#") },
-            { "HeroRole4", ("diseño tarjetas de control", "I design control boards") },
-            { "HeroTagline", ("Trabajo en integración de líneas automotrices y desarrollo software para manufactura. Me gusta entender cómo funciona un equipo, desde sus señales y mecanismos hasta el software que lo controla.", "I work on automotive assembly line integration and develop software for manufacturing. I enjoy understanding how equipment works, from its signals and mechanisms to the software that controls it.") },
+            { "HeroRole1", ("Líneas de ensamble", "Assembly lines") },
+            { "HeroRole2", ("Grabado CNC de tres ejes", "Three-axis CNC engraving") },
+            { "HeroRole3", ("Medición de cable con LiDAR", "Cable measurement with LiDAR") },
+            { "HeroRole4", ("Tarjetas de control", "Control boards") },
+            { "HeroTagline", ("Trabajo en la integración de líneas de ensamble automotriz y en el desarrollo de software para manufactura. He creado aplicaciones para validar componentes y rastrear órdenes de producción.", "I work on automotive assembly line integration and software development for manufacturing. I’ve built applications to validate components and track production orders.") },
             { "ViewProjects",   ("Ver proyectos", "View projects") },
 
             // Sobre mí: perfil
@@ -68,7 +68,7 @@ namespace EdgarJairVazquezVillarreal.Services
             { "BioP1", ("Soy egresado de Ingeniería en Mecatrónica del Instituto Tecnológico de Saltillo, con especialidad en Automatización de Procesos de Manufactura y titulación en trámite. He trabajado en desarrollo de sistemas de control y software para manufactura, y actualmente participo en la integración de líneas de ensamble automotriz.", "I am a Mechatronics Engineering graduate from Instituto Tecnológico de Saltillo, specializing in Manufacturing Process Automation, with degree conferral pending. I have developed control systems and manufacturing software, and currently work on automotive assembly line integration.") },
             { "BioP2", ("Disfruto investigar por qué falla un sistema, comprender el proceso y construir una solución que resulte útil en planta. He diseñado tarjetas electrónicas, programado secuencias de control y desarrollado aplicaciones para trazabilidad, inventarios y operación de equipos. En mis proyectos personales sigo explorando arquitectura de software y automatización de tareas.", "I enjoy investigating why a system fails, understanding the process and building solutions that are useful on the shop floor. I have designed electronic boards, programmed control sequences and developed applications for traceability, inventory and equipment operation. My personal projects let me continue exploring software architecture and task automation.") },
             { "BioGoalLabel", ("Intereses profesionales", "Professional interests") },
-            { "BioGoal", ("Quiero profundizar en diseño de controles y participar en proyectos desde su definición técnica hasta la integración en planta, con una visión de coordinación de equipos de ingeniería.", "I want to deepen my controls design expertise and contribute to projects from technical definition through shop-floor integration, with a long-term interest in coordinating engineering teams.") },
+            { "BioGoal", ("Quiero profundizar en el diseño de controles y participar en proyectos desde la definición técnica hasta la integración en planta. Mi meta es coordinar equipos de ingeniería.", "I want to deepen my expertise in controls design and work on projects from technical planning through integration on the plant floor. My goal is to coordinate engineering teams.") },
 
             // Proyectos destacados
             { "HomeFeaturedTitle", ("Proyectos destacados",    "Featured projects") },
